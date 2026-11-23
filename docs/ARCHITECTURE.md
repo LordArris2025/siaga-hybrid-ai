@@ -1,0 +1,45 @@
+# Architecture
+
+## Data flow
+```
+field report text
+   │ (device only)
+   ▼
+Gemini Nano via Firebase AI Logic (ONLY_ON_DEVICE)  ──fail──► local rules (never cloud)
+   │ JSON → validateReport (verbatim evidence quote check)
+   ▼
+mergeWithRules: urgency = max(model, rule floor)  → IndexedDB (device only)
+
+shelter register names → Vault (RAM)           reports → scan + Vault.sanitize → tokens
+   ▼
+Wire view shows payload → leakCheck → user approves → Gemini cloud (ONLY_IN_CLOUD) → situation report
+```
+
+## Modules
+| Path | Role |
+|---|---|
+| `src/ai/client.ts` | Firebase init, hybrid models, extraction, payload building, cloud sitrep |
+| `src/ai/prompts.ts` | System prompts |
+| `src/privacy/validators.ts` | NRIC (date + place code), Luhn card, Malaysian phone |
+| `src/privacy/regexScanner.ts` | Finds validated PII spans |
+| `src/privacy/vault.ts` | Token map, RAM only, registered-name masking |
+| `src/privacy/leakCheck.ts` | Final gate before any cloud call |
+| `src/triage/schema.ts` | Type, JSON extraction, strict validation of model output |
+| `src/triage/rules.ts` | Deterministic extractor and urgency floor |
+| `src/storage.ts` | IndexedDB wrapper |
+| `src/main.ts` | Four screens |
+
+## Inference modes and why
+| Task | Mode | Reason |
+|---|---|---|
+| Extract/triage (may contain PII) | `ONLY_ON_DEVICE` | Throws if Nano is unavailable; no silent cloud fallback |
+| Situation report | `ONLY_IN_CLOUD` | Sanitised payload only; `leakCheck` re-run inside `sitrep()` |
+
+## Known limitations
+- **Nano availability:** Chrome desktop only; needs a model download and roughly 22 GB free disk; not in mobile Chrome. If unavailable, the app uses limited rules mode.
+- **Language:** Chrome's Prompt API lists English, Spanish and Japanese. Malay input is not guaranteed; measured quality is reported in `eval/RESULTS.md`, and rules supply a safety floor.
+- **On-device context:** single turn, about 9,216 tokens on web. Reports are short; long inputs are not sent to Nano.
+- **PII coverage:** validated IDs, phones, cards, e-mails and names registered in the shelter register are masked. **Unregistered names, addresses and free-text medical details inside a report are not yet detected by the regex layer.** A Nano name-extraction pass is planned; until it exists, do not enter real data.
+- **Prompt injection:** report text goes into a prompt; model output is validated against a strict schema, and urgency cannot fall below the rule floor, but the model could still mis-extract adversarial text.
+- **Cloud quota:** subject to Firebase AI Logic rate limits; errors are shown to the user.
+- **Not an official system:** decision support only.

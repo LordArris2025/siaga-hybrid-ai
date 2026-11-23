@@ -1,9 +1,9 @@
-.DS_Store
-node_modules/
-dist/
+node_modules
+dist
 .env
 .env.*
-*.local
-*key*.json
-*recovery*
-.firebase/
+!.env.example
+*.log
+
+# release zips dropped next to the repo by update_siaga.sh
+siaga_v*.zip

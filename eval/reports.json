@@ -1,0 +1,22 @@
+[
+ {"t":"Air naik pantas di Kampung Pahi, 12 orang terperangkap di bumbung, ada bayi dan seorang warga emas. Perlu bot segera.","hazard":"flood","people":12,"vuln":["infant","elderly"],"needs":["rescue"],"urg":5},
+ {"t":"Jalan ke Taman Seri Murni sudah tenggelam, lebih kurang 30 orang perlu pindah, ada 2 orang OKU kerusi roda.","hazard":"flood","people":30,"vuln":["oku"],"needs":["evacuate"],"urg":4},
+ {"t":"Kg Tok Bali, rumah roboh, 5 keluarga tiada tempat tinggal, mereka lapar dan perlukan air minum.","hazard":"flood","people":5,"vuln":[],"needs":["shelter","food","water"],"urg":3},
+ {"t":"Puan mengandung 8 bulan di Kampung Pahi, perlu dihantar ke klinik, air sudah paras lutut.","hazard":"flood","people":null,"vuln":["pregnant"],"needs":["medical"],"urg":4},
+ {"t":"Pesakit dialisis di Taman Seri Murni perlukan pengangkutan ke hospital esok pagi, banjir menutup jalan.","hazard":"flood","people":null,"vuln":[],"needs":["medical"],"urg":3},
+ {"t":"Air surut perlahan di Jalan Kuala, tiada kecederaan, hanya perlukan bantuan membersihkan lumpur selepas banjir.","hazard":"flood","people":null,"vuln":[],"needs":[],"urg":1},
+ {"t":"Tanah runtuh di Jalan Gunung Raya, 3 buah kereta tertimbus, perlu penyelamat segera.","hazard":"landslide","people":null,"vuln":[],"needs":["rescue"],"urg":4},
+ {"t":"Kg Bukit Tinggi, tanah jerlus berhampiran 8 buah rumah, 20 orang perlu pindah malam ini, ada warga emas.","hazard":"landslide","people":20,"vuln":["elderly"],"needs":["evacuate"],"urg":4},
+ {"t":"Jalan ke ladang tersekat akibat tanah runtuh kecil, tiada orang cedera.","hazard":"landslide","people":null,"vuln":[],"needs":[],"urg":1},
+ {"t":"Gegaran kuat dirasai di Taman Bunga, 15 orang di bangunan retak, seorang cedera di kepala dan pengsan.","hazard":"quake","people":15,"vuln":[],"needs":["medical"],"urg":3},
+ {"t":"Bumi bergegar sekejap di Kg Baru, tiada kerosakan, penduduk hanya cemas.","hazard":"quake","people":null,"vuln":[],"needs":[],"urg":1},
+ {"t":"Sekolah di Jalan Damai retak dinding, 40 pelajar perlu dipindahkan selepas gempa, tiada kecederaan.","hazard":"quake","people":40,"vuln":[],"needs":["evacuate"],"urg":4},
+ {"t":"Flood at Taman Sri Muda, 6 people stuck on second floor, one baby, water rising. Need a boat.","hazard":"flood","people":6,"vuln":["infant"],"needs":["rescue"],"urg":5},
+ {"t":"Landslide blocked the road near Kampung Baru, two elderly residents need medical help, ambulance cannot pass.","hazard":"landslide","people":2,"vuln":["elderly"],"needs":["medical"],"urg":5},
+ {"t":"Earthquake tremor felt in the office, no injuries, staff evacuated to the car park.","hazard":"quake","people":null,"vuln":[],"needs":["evacuate"],"urg":2},
+ {"t":"Tiada makanan dan air bersih di PPS Dewan Orang Ramai, 80 orang termasuk kanak-kanak, banjir belum surut.","hazard":"flood","people":80,"vuln":[],"needs":["food","water"],"urg":4},
+ {"t":"Rumah nenek saya di Kg Sungai dah dimasuki air sampai paras pinggang, dia tak boleh berjalan, tolong!","hazard":"flood","people":1,"vuln":["elderly"],"needs":["rescue"],"urg":5},
+ {"t":"Bukit di belakang rumah mula mendap, kami 4 orang sekeluarga takut, belum ada arahan pindah.","hazard":"landslide","people":4,"vuln":[],"needs":["evacuate"],"urg":3},
+ {"t":"Paras sungai naik, kawasan rendah di Kuala Krai mungkin dinaiki air, 200 penduduk perlu dimaklumkan.","hazard":"flood","people":200,"vuln":[],"needs":["evacuate"],"urg":3},
+ {"t":"Bangunan 3 tingkat condong selepas gegaran, 10 orang masih di dalam, seorang wanita hamil.","hazard":"quake","people":10,"vuln":["pregnant"],"needs":["rescue"],"urg":5}
+]

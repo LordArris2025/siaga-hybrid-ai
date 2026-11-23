@@ -1,0 +1,88 @@
+import { initializeApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource, type GenerativeModel } from "firebase/ai";
+import { EXTRACT_SYSTEM, SITREP_SYSTEM } from "./prompts";
+import { parseJsonObject, validateReport, type FieldReport } from "../triage/schema";
+import { mergeWithRules, ruleExtract } from "../triage/rules";
+import { leakCheck } from "../privacy/leakCheck";
+import type { Vault } from "../privacy/vault";
+
+// Stable cloud model from Firebase AI Logic docs (no-billing tier). Avoid gemini-2.5-* and "-latest" aliases.
+export const CLOUD_MODEL = "gemini-3.5-flash-lite";
+// Chrome's Prompt API officially lists en/es/ja. Malay input is NOT guaranteed: measured in eval/RESULTS.md.
+const LANGS = { expectedInputs: [{ type: "text" as const, languages: ["en"] }], expectedOutputs: [{ type: "text" as const, languages: ["en"] }] };
+
+export type Route = "on_device" | "in_cloud" | "rules";
+export interface Extracted { report: FieldReport; route: Route; note?: string }
+
+let _ai: ReturnType<typeof getAI> | null = null;
+let _extractModel: GenerativeModel | null = null;
+let _cloudModel: GenerativeModel | null = null;
+
+export function firebaseConfigured(): boolean {
+  return Boolean(import.meta.env.VITE_FIREBASE_API_KEY && import.meta.env.VITE_FIREBASE_PROJECT_ID);
+}
+
+function ai() {
+  if (_ai) return _ai;
+  const app = initializeApp({
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY, authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID, appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  });
+  const key = import.meta.env.VITE_APPCHECK_SITE_KEY;
+  if (key) initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(key), isTokenAutoRefreshEnabled: true });
+  _ai = getAI(app, { backend: new GoogleAIBackend() });
+  return _ai;
+}
+
+/** ONLY_ON_DEVICE: anything that may contain PII never has a cloud fallback. Throws if Nano is unavailable (fail-closed). */
+function extractModel(): GenerativeModel {
+  return (_extractModel ??= getGenerativeModel(ai(), {
+    mode: InferenceMode.ONLY_ON_DEVICE,
+    onDeviceParams: { createOptions: LANGS },
+    inCloudParams: { model: CLOUD_MODEL },
+  }));
+}
+
+/** ONLY_IN_CLOUD: used only for payloads that passed sanitisation and leakCheck. */
+function cloudModel(): GenerativeModel {
+  return (_cloudModel ??= getGenerativeModel(ai(), { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: { model: CLOUD_MODEL } }));
+}
+
+/** Must be called from a user gesture (button click): may trigger the Nano download. */
+export async function initOnDevice(onProgress?: (p: number) => void): Promise<void> {
+  await extractModel().initializeDeviceModel(onProgress);
+}
+
+/** Extract a structured report. Falls back to deterministic rules (never to the cloud) if Nano fails. */
+export async function extractReport(text: string): Promise<Extracted> {
+  if (firebaseConfigured()) {
+    try {
+      const res = await extractModel().generateContent(`${EXTRACT_SYSTEM}\n\nREPORT:\n${text}`);
+      const report = mergeWithRules(validateReport(parseJsonObject(res.response.text()), text), text);
+      const route: Route = res.response.inferenceSource === InferenceSource.IN_CLOUD ? "in_cloud" : "on_device";
+      if (route === "in_cloud") throw new Error("content that may contain PII must not go to the cloud"); // defence in depth
+      return { report, route };
+    } catch (e) {
+      return { report: ruleExtract(text), route: "rules", note: `Limited mode (rules): ${(e as Error).message}` };
+    }
+  }
+  return { report: ruleExtract(text), route: "rules", note: "Firebase not configured: rules mode" };
+}
+
+export interface SitrepResult { text: string; payload: string }
+
+/** Build the exact payload that would leave the device, so the UI can show it (Wire view) before approval. */
+export function buildPayload(texts: string[], vault: Vault): { payload: string; leak: ReturnType<typeof leakCheck> } {
+  const payload = texts.map((t, i) => `REPORT ${i + 1}: ${vault.sanitize(t)}`).join("\n");
+  return { payload, leak: leakCheck(payload, vault) };
+}
+
+/** Cloud sitrep. Re-runs leakCheck and refuses to send on any finding. */
+export async function sitrep(payload: string, vault: Vault): Promise<SitrepResult> {
+  const gate = leakCheck(payload, vault);
+  if (!gate.ok) throw new Error("Blocked by leakCheck: " + gate.findings.join("; "));
+  if (!navigator.onLine) throw new Error("Offline: cloud sitrep deferred");
+  const res = await cloudModel().generateContent(`${SITREP_SYSTEM}\n\n${payload}`);
+  return { text: res.response.text(), payload };
+}

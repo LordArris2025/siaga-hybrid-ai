@@ -1,0 +1,28 @@
+# Siaga: one page for judges
+
+| | |
+|---|---|
+| Demo video (YouTube, under 3 minutes) | **PENDING: link added before submission** |
+| Live app (no login) | **PENDING: Firebase Hosting URL added before submission** |
+| Source code | This public repository (Apache-2.0) |
+| Platform | Web (Chrome desktop). iOS is not built; nothing in this repo claims it. |
+
+## 2-minute way to try it
+1. Open the live link in **desktop Chrome**. Without Gemini Nano the app still works in a clearly labelled local-rules mode.
+2. **Status → Start Nano** (needs a click; the first run may download the model).
+3. **Reports → Load flood sample.** Each card shows urgency, needs and the route used ("on-device (Nano)" or "rules (limited mode)").
+4. **Status → Disconnect** (or DevTools Network → Offline). Add another report: it still works.
+5. **Shelter register → Load sample register**, then **Sitrep & Wire**: the payload contains tokens such as `[NRIC_1]`, no names or ID numbers, and `leakCheck` shows PASS.
+6. Reconnect, approve, and generate the cloud situation report (needs the live Firebase project).
+
+## Stage 1 requirements and evidence
+See [COMPLIANCE.md](COMPLIANCE.md) for the full table with status (Done / Pending). Highlights: Firebase AI Logic is imported and called in `src/ai/client.ts`; the repository is public with a visible Apache-2.0 license; no secrets are committed (`.env.example` only); all data is synthetic; pre-existing work is disclosed in [PRIOR_WORK.md](PRIOR_WORK.md).
+
+## The four criteria: where to look
+- **Technological implementation:** three inference modes chosen by data risk (`src/ai/client.ts`), fail-closed design, shared validators, tests including an offline end-to-end canary ([docs/TESTING.md](docs/TESTING.md)).
+- **Design:** four screens only; a priority board; route badge on every card; Wire view ([docs/USER_GUIDE.md](docs/USER_GUIDE.md)).
+- **Potential impact:** disaster response where connectivity fails and victim data is sensitive ([README.md](README.md)).
+- **Quality of the idea:** hybrid inference driven by real constraints (offline + privacy + long context). Honest limits are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations).
+
+## Honest limits (read before judging)
+Gemini Nano on the web runs only in desktop Chrome and officially lists English, Spanish and Japanese; Malay quality is measured, not assumed, in [eval/RESULTS.md](eval/RESULTS.md). Unregistered personal names typed inside free text are not yet masked by the regex layer. Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations).

@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import v from "./vectors.json";
+import { luhn, validMyPhone, validNric } from "../src/privacy/validators";
+import { scan } from "../src/privacy/regexScanner";
+import { Vault } from "../src/privacy/vault";
+import { leakCheck } from "../src/privacy/leakCheck";
+
+describe("validators (shared vectors)", () => {
+  it("nric", () => { v.nric_valid.forEach((x) => expect(validNric(x), x).toBe(true)); v.nric_invalid.forEach((x) => expect(validNric(x), x).toBe(false)); });
+  it("phone", () => { v.phone_valid.forEach((x) => expect(validMyPhone(x), x).toBe(true)); v.phone_invalid.forEach((x) => expect(validMyPhone(x), x).toBe(false)); });
+  it("card", () => { v.card_valid.forEach((x) => expect(luhn(x), x).toBe(true)); v.card_invalid.forEach((x) => expect(luhn(x), x).toBe(false)); });
+});
+
+describe("scanner + vault + leakCheck", () => {
+  const text = "Siti Aminah (IC 900101-14-5678, tel 012-345 6789, siti@contoh.my) terperangkap di Kg Pahi.";
+  it("detects fake-but-valid PII", () => {
+    const types = scan(text).map((s) => s.type).sort();
+    expect(types).toEqual(["EMAIL", "NRIC", "PHONE"]);
+  });
+  it("tokenises, masks registered names, restores locally", () => {
+    const vault = new Vault(); vault.registerName("Siti Aminah");
+    const clean = vault.sanitize(text);
+    expect(clean).not.toMatch(/900101|012-345|siti@|Siti Aminah/i);
+    expect(clean).toContain("[NRIC_1]");
+    expect(vault.restore(clean)).toContain("900101-14-5678");
+    expect(leakCheck(clean, vault).ok).toBe(true);
+  });
+  it("same value gets the same token", () => {
+    const vault = new Vault();
+    const a = vault.sanitize("IC 900101-14-5678"), b = vault.sanitize("ic 900101145678");
+    expect(a.match(/\[NRIC_\d+\]/)![0]).toBe(b.match(/\[NRIC_\d+\]/)![0]);
+  });
+  it("leakCheck blocks raw payloads", () => {
+    const vault = new Vault(); vault.registerName("Siti Aminah"); vault.sanitize(text);
+    const r = leakCheck("Mangsa Siti Aminah, IC 900101-14-5678", vault);
+    expect(r.ok).toBe(false); expect(r.findings.length).toBeGreaterThan(0);
+  });
+  it("leakCheck catches PII even if vault never saw it", () => {
+    expect(leakCheck("hubungi 012-345 6789", new Vault()).ok).toBe(false);
+  });
+});

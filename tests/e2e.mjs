@@ -1,0 +1,27 @@
+// E2E: offline works, nothing leaves the device, Wire payload has no PII. Run: npm run build && node tests/e2e.mjs
+import { createRequire } from "node:module";
+import { spawn } from "node:child_process";
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const srv = spawn("npx", ["vite", "preview", "--port", "4173", "--strictPort"], { stdio: "ignore" });
+await new Promise((r) => setTimeout(r, 2500));
+const PII = ["900101-14-5678", "900101145678", "012-345 6789", "750315-03-1234", "Siti Aminah", "Roslan bin Ahmad"];
+let fail = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
+const b = await chromium.launch(); const ctx = await b.newContext(); const page = await ctx.newPage();
+const external = []; page.on("request", (r) => { if (!r.url().startsWith("http://localhost")) external.push(r.url()); });
+await page.goto("http://localhost:4173/");
+await ctx.setOffline(true);
+await page.click("#s1");
+await page.waitForFunction(() => document.querySelectorAll(".card[class*=u]").length >= 6, null, { timeout: 15000 });
+const n = await page.locator(".card[class*=u]").count();
+ok(n >= 6, `offline: ${n} reports extracted and saved with no network`);
+ok(await page.locator(".card.u5").count() >= 2, "triage: critical reports flagged urgency 5");
+await page.click("nav button[data-k=daftar]"); await page.click("#ld");
+await page.waitForSelector("text=Siti Aminah");
+await page.click("nav button[data-k=sitrep]");
+const wire = await page.locator("pre").first().innerText();
+ok(PII.every((p) => !wire.includes(p)), "canary: 0 PII values in Wire payload");
+ok(/\[NRIC_1\]/.test(wire) && /\[NAME_1\]/.test(wire), "payload uses tokens");
+ok(await page.locator("text=PASS").count() === 1, "leakCheck passes");
+ok(external.length === 0, `0 outbound requests (${external.length})`);
+await b.close(); srv.kill(); process.exit(fail ? 1 : 0);

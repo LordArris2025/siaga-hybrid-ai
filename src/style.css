@@ -1,0 +1,18 @@
+:root{--bg:#0f1720;--card:#18232f;--ink:#e8eef5;--mut:#8fa3b8;--ok:#2fbf8f;--warn:#e8a33d;--bad:#e5534b;--acc:#4aa3ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #263544;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:20px}h1 small{font-size:11px;color:var(--mut);font-weight:400;margin-left:8px}
+.badge{padding:3px 9px;border-radius:99px;font-size:12px;border:1px solid #33475b;margin-left:6px}
+.b-ok{color:var(--ok);border-color:var(--ok)}.b-warn{color:var(--warn);border-color:var(--warn)}.b-bad{color:var(--bad);border-color:var(--bad)}
+nav{display:flex;gap:4px;padding:8px 16px;flex-wrap:wrap}nav button{background:none;border:1px solid #33475b;color:var(--ink);padding:6px 14px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--acc);color:#04121f;border-color:var(--acc)}
+main{padding:8px 16px 40px;max-width:1000px;margin:auto}
+.card{background:var(--card);border:1px solid #263544;border-radius:10px;padding:12px;margin:10px 0}
+textarea,input{width:100%;background:#0c131b;color:var(--ink);border:1px solid #33475b;border-radius:8px;padding:8px;font:inherit}
+textarea{min-height:90px}button.act{background:var(--acc);color:#04121f;border:0;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+button.sec{background:none;color:var(--ink);border:1px solid #33475b;padding:7px 12px;border-radius:8px;cursor:pointer;margin:6px 6px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+.u5{border-left:6px solid var(--bad)}.u4{border-left:6px solid #e8793d}.u3{border-left:6px solid var(--warn)}.u2,.u1{border-left:6px solid var(--ok)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;background:#22344a;font-size:12px;margin:2px 4px 2px 0}
+pre{white-space:pre-wrap;word-break:break-word;background:#0c131b;border:1px solid #33475b;border-radius:8px;padding:10px;font-size:13px}
+.mut{color:var(--mut);font-size:13px}.bad{color:var(--bad)}.ok{color:var(--ok)}
