@@ -1,4 +1,4 @@
-# Evaluation results (v8)
+# Evaluation results (v10)
 
 ## Rule extractor (deterministic baseline and safety floor)
 Dataset: `eval/reports.json`, **20** hand-written synthetic reports (Malay/English, including hard cases). Reproduce: `npx vite-node eval/run.ts`.

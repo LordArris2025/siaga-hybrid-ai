@@ -1,4 +1,10 @@
 # Changelog
+## v10 (2026-11-23)
+- run.sh (start/stop/status the local dev server and open Chrome) is now separate; update_siaga.sh only updates git (no server).
+
+## v9 (2026-11-23)
+- (superseded by v10) server start was inside update_siaga.sh.
+
 ## v8 (2026-11-23)
 - Names in free text: rule-based title/patronymic detection (src/privacy/nameScanner.ts) plus an on-device Nano name pass (verbatim-validated); names stored locally with each report and masked in the cloud payload.
 - 19 unit tests; e2e canary now includes unregistered names.

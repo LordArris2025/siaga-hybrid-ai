@@ -3,6 +3,7 @@
 # Usage:   ./update_siaga.sh            (auto-picks the newest siaga_vN.zip; press Enter to confirm)
 #          ./update_siaga.sh -y         (no questions)
 #          ./update_siaga.sh --dry-run  (or -n: show what WOULD happen, change nothing)
+#          This script only updates git. To run the app locally use ./run.sh
 #          ./update_siaga.sh siaga_v5.zip   (a specific zip)
 # Config:  default repo = the folder this script is in (if it is a git repo), else ~/siaga-hybrid-ai. Override: REPO_DIR=/path ./update_siaga.sh
 # This script ships inside every release zip (and lives in the repo root). Works on macOS and Linux (needs git and unzip).
@@ -23,10 +24,10 @@ if [ -z "${REPO_DIR:-}" ]; then
 fi
 BRANCH="${BRANCH:-main}"
 
+
 # Arguments are optional. No zip given = auto-pick the highest siaga_vN.zip found in
 # the current folder, its parent, the script folder, its parent, or ~/Downloads.
-ZIP=""; YES=""
-DRY=""
+ZIP=""; YES=""; DRY=""
 for a in "$@"; do case "$a" in -y) YES="-y";; -n|--dry-run) DRY=1;; *.zip) ZIP="$a";; esac; done
 if [ -z "$ZIP" ]; then
   BEST=-1

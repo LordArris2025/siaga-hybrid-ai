@@ -7,3 +7,7 @@ dist
 
 # release zips dropped next to the repo by update_siaga.sh
 siaga_v*.zip
+
+# local dev server state written by update_siaga.sh
+.dev-server.log
+.dev-server.pid

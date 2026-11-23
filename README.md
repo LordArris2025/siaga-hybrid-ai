@@ -3,7 +3,7 @@
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v8 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v10 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
 ## The problem
 Floods, landslides and earthquakes cut connectivity at the moment coordinators most need to triage messy field reports. The same reports contain sensitive personal data about victims (names, national ID numbers, medical conditions). A cloud-only tool fails offline and leaks data; an offline-only tool cannot synthesise many reports into a long situation report.
@@ -27,6 +27,8 @@ Floods, landslides and earthquakes cut connectivity at the moment coordinators m
 
 ## Run it
 ```
+./run.sh                       # macOS/Linux: installs dependencies, starts the dev server, opens Chrome (./run.sh stop to stop)
+# or by hand (any OS):
 npm install
 cp .env.example .env.local     # fill in your Firebase web config (optional: without it the app runs in local-rules mode)
 npm run dev                    # use desktop Chrome for Gemini Nano
