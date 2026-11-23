@@ -6,7 +6,7 @@ import flood from "../samples/flood.json";
 import landslide from "../samples/landslide.json";
 import quake from "../samples/quake.json";
 
-interface Stored { id: string; at: number; text: string; report: FieldReport; route: Route; note?: string }
+interface Stored { id: string; at: number; text: string; report: FieldReport; route: Route; note?: string; names?: string[] }
 interface Person { id: string; name: string; nric: string; phone: string; special: string }
 
 const vault = new Vault(); // RAM only
@@ -55,7 +55,7 @@ async function renderLaporan() {
   const submit = async (text: string) => {
     msg.textContent = "Processing...";
     const r = await extractReport(text);
-    await put<Stored>("reports", { id: uid(), at: Date.now(), text, report: r.report, route: r.route, note: r.note });
+    await put<Stored>("reports", { id: uid(), at: Date.now(), text, report: r.report, route: r.route, note: r.note, names: r.names });
     msg.textContent = ""; renderLaporan();
   };
   document.getElementById("add")!.onclick = async () => { const t = (document.getElementById("txt") as HTMLTextAreaElement).value.trim(); if (t) await submit(t); };
@@ -84,6 +84,7 @@ async function renderSitrep() {
   const people = await all<Person>("registry");
   people.forEach((p) => vault.registerName(p.name));
   const reports = await all<Stored>("reports");
+  reports.forEach((r) => r.names?.forEach((n) => vault.registerName(n))); // names learned when each report was saved
   const { payload, leak } = buildPayload(reports.map((r) => r.text), vault);
   view.innerHTML = `
   <div class="card"><b>Wire view: exactly what would leave this device</b>

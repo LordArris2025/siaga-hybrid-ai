@@ -1,7 +1,7 @@
 # Testing
 | Command | What it checks |
 |---|---|
-| `npm test` | 14 unit tests: validators (shared vectors), scanner, vault tokens, leakCheck, schema validation, rules, urgency floor |
+| `npm test` | 19 unit tests: validators (shared vectors), scanner, vault tokens, name scanner, leakCheck, schema validation, rules, urgency floor |
 | `npm run build && node tests/e2e.mjs` | Real Chromium: with the network off, sample reports are extracted and saved; critical reports flagged urgency 5; the Wire payload contains none of the synthetic PII values; leakCheck passes; zero requests leave localhost |
 | `npx vite-node eval/run.ts` | Rule extractor against 20 labelled reports (see eval/RESULTS.md) |
 

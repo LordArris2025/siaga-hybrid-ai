@@ -1,4 +1,4 @@
-# Evaluation results (v7)
+# Evaluation results (v8)
 
 ## Rule extractor (deterministic baseline and safety floor)
 Dataset: `eval/reports.json`, **20** hand-written synthetic reports (Malay/English, including hard cases). Reproduce: `npx vite-node eval/run.ts`.
@@ -19,4 +19,4 @@ Dataset: `eval/reports.json`, **20** hand-written synthetic reports (Malay/Engli
 **Not yet measured.** Pending a real Chrome run. Will report: extraction accuracy on this set, Malay vs English, latency, and failure cases.
 
 ## Privacy canary
-`tests/e2e.mjs`: 0 occurrences of the synthetic PII values in the Wire payload; 0 external requests. Does not cover unregistered names (see ARCHITECTURE known limitations).
+`tests/e2e.mjs`: 0 occurrences of the synthetic PII values in the Wire payload; 0 external requests. Includes a report with unregistered titled names ("Encik Ahmad Faizal bin Hassan", "Mak cik Zainab binti Omar"), which are masked by rules. Bare names without title or patronymic are covered only by the Nano pass, which is **not yet measured**; see ARCHITECTURE known limitations.

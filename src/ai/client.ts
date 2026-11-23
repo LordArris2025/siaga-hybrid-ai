@@ -1,7 +1,8 @@
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource, type GenerativeModel } from "firebase/ai";
-import { EXTRACT_SYSTEM, SITREP_SYSTEM } from "./prompts";
+import { EXTRACT_SYSTEM, NAMES_SYSTEM, SITREP_SYSTEM } from "./prompts";
+import { scanNames, validateModelNames } from "../privacy/nameScanner";
 import { parseJsonObject, validateReport, type FieldReport } from "../triage/schema";
 import { mergeWithRules, ruleExtract } from "../triage/rules";
 import { leakCheck } from "../privacy/leakCheck";
@@ -13,7 +14,7 @@ export const CLOUD_MODEL = "gemini-3.5-flash-lite";
 const LANGS = { expectedInputs: [{ type: "text" as const, languages: ["en"] }], expectedOutputs: [{ type: "text" as const, languages: ["en"] }] };
 
 export type Route = "on_device" | "in_cloud" | "rules";
-export interface Extracted { report: FieldReport; route: Route; note?: string }
+export interface Extracted { report: FieldReport; route: Route; note?: string; names: string[] }
 
 let _ai: ReturnType<typeof getAI> | null = null;
 let _extractModel: GenerativeModel | null = null;
@@ -62,12 +63,26 @@ export async function extractReport(text: string): Promise<Extracted> {
       const report = mergeWithRules(validateReport(parseJsonObject(res.response.text()), text), text);
       const route: Route = res.response.inferenceSource === InferenceSource.IN_CLOUD ? "in_cloud" : "on_device";
       if (route === "in_cloud") throw new Error("content that may contain PII must not go to the cloud"); // defence in depth
-      return { report, route };
+      return { report, route, names: await detectNames(text, true) };
     } catch (e) {
-      return { report: ruleExtract(text), route: "rules", note: `Limited mode (rules): ${(e as Error).message}` };
+      return { report: ruleExtract(text), route: "rules", note: `Limited mode (rules): ${(e as Error).message}`, names: await detectNames(text, false) };
     }
   }
-  return { report: ruleExtract(text), route: "rules", note: "Firebase not configured: rules mode" };
+  return { report: ruleExtract(text), route: "rules", note: "Firebase not configured: rules mode", names: await detectNames(text, false) };
+}
+
+/** Person names in a report: rule-based always, plus an on-device model pass when Nano is usable. Names stay on the device. */
+async function detectNames(text: string, useModel: boolean): Promise<string[]> {
+  const found = new Set(scanNames(text));
+  if (useModel) {
+    try {
+      const res = await extractModel().generateContent(`${NAMES_SYSTEM}\n\nTEXT:\n${text}`);
+      if (res.response.inferenceSource === InferenceSource.IN_CLOUD) throw new Error("cloud route refused");
+      const obj = parseJsonObject(res.response.text()) as { names?: unknown };
+      validateModelNames(obj.names, text).forEach((n) => found.add(n));
+    } catch { /* model pass is best-effort; rule-based names still apply */ }
+  }
+  return [...found];
 }
 
 export interface SitrepResult { text: string; payload: string }

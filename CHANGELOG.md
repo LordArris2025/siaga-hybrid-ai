@@ -1,4 +1,8 @@
 # Changelog
+## v8 (2026-11-23)
+- Names in free text: rule-based title/patronymic detection (src/privacy/nameScanner.ts) plus an on-device Nano name pass (verbatim-validated); names stored locally with each report and masked in the cloud payload.
+- 19 unit tests; e2e canary now includes unregistered names.
+
 ## v7 (2026-11-23)
 - update_siaga.sh: same version is re-applied and pushed instead of refused (older still refused); if the GitHub repo was created with a .gitignore/README commit, it is merged in automatically (your files win).
 

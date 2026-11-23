@@ -39,3 +39,32 @@ describe("scanner + vault + leakCheck", () => {
     expect(leakCheck("hubungi 012-345 6789", new Vault()).ok).toBe(false);
   });
 });
+
+import { scanNames, validateModelNames } from "../src/privacy/nameScanner";
+describe("free-text names", () => {
+  it("finds titled and patronymic names", () => {
+    expect(scanNames("Encik Ahmad Faizal bin Hassan terperangkap di Kampung Pahi")).toContain("Ahmad Faizal bin Hassan");
+    expect(scanNames("puan Siti Aminah mengandung")).toContain("Siti Aminah");
+    expect(scanNames("Dr Lim Wei Ming is at the clinic")).toContain("Lim Wei Ming");
+    expect(scanNames("Rosli bin Abu sakit")).toContain("Rosli bin Abu");
+  });
+  it("does not treat places as names", () => {
+    expect(scanNames("Encik Ali Kampung Pahi banjir")).toEqual(["Ali"]);
+    expect(scanNames("Air naik di Taman Seri Murni dan Jalan Kuala")).toEqual([]);
+  });
+  it("keeps place names that contain a title word; does not absorb the title", () => {
+    expect(scanNames("Kg Tok Bali, rumah roboh")).toEqual([]);
+    expect(scanNames("Kampung Pak Ali banjir")).toEqual([]);
+    expect(scanNames("Encik Ahmad Faizal bin Hassan sakit")).toEqual(["Ahmad Faizal bin Hassan"]);
+  });
+  it("vault masks unregistered titled names and leakCheck passes", () => {
+    const v = new Vault();
+    const clean = v.sanitize("Mak cik Zainab binti Omar dan Encik Ahmad Faizal terperangkap");
+    expect(clean).not.toMatch(/Zainab|Omar|Ahmad|Faizal/);
+    expect(clean).toMatch(/\[NAME_\d\]/);
+    expect(leakCheck(clean, v).ok).toBe(true);
+  });
+  it("model names must appear verbatim", () => {
+    expect(validateModelNames(["Ali", "Zorro", 5, "ali ", "a1"], "Ali sakit")).toEqual(["Ali"]);
+  });
+});

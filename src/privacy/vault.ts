@@ -1,4 +1,5 @@
 import { scan, type PiiType } from "./regexScanner";
+import { scanNames } from "./nameScanner";
 
 /** In-memory token vault. Never persisted: closing the tab destroys it. */
 export class Vault {
@@ -27,6 +28,7 @@ export class Vault {
 
   /** Replace PII (regex-validated + registered names) with tokens. */
   sanitize(text: string): string {
+    for (const n of scanNames(text)) this.registerName(n); // names introduced by a title or patronymic
     let out = text;
     const spans = scan(text).sort((a, b) => b.start - a.start);
     for (const s of spans) out = out.slice(0, s.start) + this.token(s.type, s.value) + out.slice(s.end);
