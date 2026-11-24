@@ -36,6 +36,9 @@ Wire view shows payload → leakCheck → user approves → Gemini cloud (ONLY_I
 | Extract/triage (may contain PII) | `ONLY_ON_DEVICE` | Throws if Nano is unavailable; no silent cloud fallback |
 | Situation report | `ONLY_IN_CLOUD` | Sanitised payload only; `leakCheck` re-run inside `sitrep()` |
 
+## How the model and rules are combined
+Nano proposes a structured report; the deterministic rules check it. Flags confirmed by the rules are shown normally; flags only the model proposed are shown as unconfirmed. Urgency starts at the rule baseline, the model can raise it by at most one level, and it can never go below the rule floor. This bounds over-triage by a small on-device model (observed in the first real run, see `eval/RESULTS.md`).
+
 ## Known limitations
 - **Nano availability:** Chrome desktop only; needs a model download and roughly 22 GB free disk; not in mobile Chrome. If unavailable, the app uses limited rules mode.
 - **Language:** Chrome's Prompt API lists English, Spanish and Japanese. The app, samples and eval are English. Malay input is not guaranteed on Nano; the rules also contain Malay keywords as a secondary, lightly tested extra, and always supply the safety floor.

@@ -66,3 +66,9 @@ table.reg{width:100%;border-collapse:collapse;font-size:14px}
 .reg td{padding:10px;border-bottom:1px solid var(--line)}.reg tr:last-child td{border-bottom:0}
 .regwrap{overflow-x:auto}
 @media (max-width:600px){.topbar-in,main,nav,footer{padding-left:14px;padding-right:14px}.stat .n{font-size:24px}}
+.progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font-size:14px}
+.progress button{margin:0 0 0 auto;padding:5px 12px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+.tag.ai{border-style:dashed;color:var(--mut);background:transparent}

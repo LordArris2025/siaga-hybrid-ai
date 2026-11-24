@@ -14,6 +14,21 @@ describe("rules", () => {
     const model = { ...ruleExtract(t), urgency: 1 as const };
     expect(mergeWithRules(model, t).urgency).toBe(5);
   });
+  it("model can raise urgency by at most one level over the rules baseline", () => {
+    const plain = "Kg Tok Bali: houses were damaged by the flood, 5 families have nowhere to live. They are hungry and need drinking water.";
+    const base = ruleExtract(plain);
+    const hallucinated = { ...base, urgency: 5 as const, vulnerable: ["elderly", "infant", "oku", "pregnant"] as const, needs: [...base.needs, "medical", "evacuate"] as typeof base.needs };
+    const m = mergeWithRules(hallucinated as never, plain);
+    expect(m.urgency).toBeLessThanOrEqual(base.urgency + 1);
+    expect(m.unconfirmed).toEqual(expect.arrayContaining(["medical", "evacuate", "elderly", "infant"]));
+  });
+  it("repairs trailing commas in model JSON", () => {
+    expect(parseJsonObject('{"needs": ["a", "b", ], "urgency": 3,}')).toEqual({ needs: ["a", "b"], urgency: 3 });
+  });
+  it("extracts place names after in/at and place words", () => {
+    expect(ruleExtract("Mrs Siti is 8 months pregnant in Kampung Pahi and must go to a clinic.").location_text).toBe("Kampung Pahi");
+    expect(ruleExtract("people stuck near Sekolah Rendah Pahi").location_text).toContain("Sekolah");
+  });
   it("floor is low for plain info", () => {
     expect(floorUrgency({ needs: [], vulnerable: [], people_affected: null, hazard: "flood" })).toBe(1);
   });

@@ -33,7 +33,7 @@ export function ruleExtract(text: string): FieldReport {
   const age = t.match(/(\d{1,3})\s*(?:tahun|thn|years?|yrs?|y\/o|year-old|years old)/);
   if (age) { const a = +age[1]; if (a >= 60 && !vulnerable.includes("elderly")) vulnerable.push("elderly"); if (a <= 4 && !vulnerable.includes("infant")) vulnerable.push("infant"); }
   const critical = has(t, ["sesak nafas", "sakit jantung", "oksigen", "pengsan", "tak sedar", "tidak sedar", "berdarah", "unconscious", "bleeding", "fainted", "short of breath", "heart attack", "not breathing", "chest pain", "oxygen machine", "battery is almost empty"]);
-  const loc = text.match(/(?:di|at|kampung|kg\.?|taman|jalan|jln\.?)\s+([A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3})/);
+  const loc = text.match(PLACE) ?? text.match(PREP);
   const quote = (text.split(/[.!?\n]/).find((s) => s.trim().length > 3) ?? text).trim();
 
   const base: FieldReport = {
@@ -59,12 +59,19 @@ export function floorUrgency(r: Pick<FieldReport, "needs" | "vulnerable" | "peop
   return f as 1 | 2 | 3 | 4 | 5;
 }
 
-/** Merge model output with rules: urgency never below the rule floor; union of vulnerable/needs flags. */
+const PLACE = /\b(?:[Kk]ampung|[Kk]g\.?|[Tt]aman|[Jj]alan|[Jj]ln\.?|[Ll]orong|[Bb]andar|[Pp]ekan|[Ss]ungai|[Ss]g\.?|[Bb]ukit|[Kk]uala)\s+[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,2}/;
+const PREP = /\b(?:in|at|near|di)\s+([A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3})/;
+
+/**
+ * Merge model output with rules.
+ * - Flags (needs, vulnerable) the rules confirm are shown normally; flags only the model proposed are kept but marked `unconfirmed`.
+ * - Urgency starts from the rule baseline; the model may raise it by at most one level (a small on-device model can over-flag), and it can never go below the rule floor.
+ */
 export function mergeWithRules(model: FieldReport, source: string): FieldReport {
   const rules = ruleExtract(source);
-  const needs = [...new Set([...model.needs, ...rules.needs])] as FieldReport["needs"];
-  const vulnerable = [...new Set([...model.vulnerable, ...rules.vulnerable])] as FieldReport["vulnerable"];
-  const merged = { ...model, needs, vulnerable };
-  const floor = floorUrgency(merged, source.toLowerCase().replace(NEG, " "), rules.urgency >= 4 && rules.needs.includes("medical"));
-  return { ...merged, urgency: Math.max(model.urgency, floor) as FieldReport["urgency"] };
+  const needs = [...new Set([...rules.needs, ...model.needs])] as FieldReport["needs"];
+  const vulnerable = [...new Set([...rules.vulnerable, ...model.vulnerable])] as FieldReport["vulnerable"];
+  const unconfirmed = [...model.needs.filter((n) => !rules.needs.includes(n)), ...model.vulnerable.filter((v) => !rules.vulnerable.includes(v))];
+  const urgency = Math.max(rules.urgency, Math.min(model.urgency, rules.urgency + 1)) as FieldReport["urgency"];
+  return { ...model, location_text: model.location_text || rules.location_text, needs, vulnerable, urgency, unconfirmed };
 }

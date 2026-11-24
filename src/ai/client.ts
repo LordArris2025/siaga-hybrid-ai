@@ -62,11 +62,16 @@ export async function initOnDevice(onProgress?: (p: number) => void): Promise<vo
 export async function extractReport(text: string): Promise<Extracted> {
   if (firebaseConfigured()) {
     try {
-      const res = await extractModel().generateContent(`${EXTRACT_SYSTEM}\n\nREPORT:\n${text}`);
-      const report = mergeWithRules(validateReport(parseJsonObject(res.response.text()), text), text);
-      const route: Route = res.response.inferenceSource === InferenceSource.IN_CLOUD ? "in_cloud" : "on_device";
-      if (route === "in_cloud") throw new Error("content that may contain PII must not go to the cloud"); // defence in depth
-      return { report, route, names: await detectNames(text, true) };
+      let lastErr: Error = new Error("no attempt");
+      for (let attempt = 0; attempt < 2; attempt++) { // one retry if the model returns malformed or invalid JSON
+        const res = await extractModel().generateContent(`${EXTRACT_SYSTEM}\n\nREPORT:\n${text}`);
+        if (res.response.inferenceSource === InferenceSource.IN_CLOUD) throw new Error("content that may contain PII must not go to the cloud"); // defence in depth
+        try {
+          const report = mergeWithRules(validateReport(parseJsonObject(res.response.text()), text), text);
+          return { report, route: "on_device", names: await detectNames(text, true) };
+        } catch (e) { lastErr = e as Error; }
+      }
+      throw lastErr;
     } catch (e) {
       return { report: ruleExtract(text), route: "rules", note: `Limited mode (rules): ${(e as Error).message}`, names: await detectNames(text, false) };
     }

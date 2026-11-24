@@ -1,4 +1,13 @@
 # Changelog
+## v23 (2026-11-24)
+- First real Gemini Nano run informed this release (see eval/RESULTS.md): one malformed-JSON fallback and one over-flagged report.
+- Trailing-comma repair and one retry for malformed model JSON.
+- Model-only flags are marked unconfirmed ("?"); the model can raise urgency by at most one level over the rule baseline.
+- Rules find places after "in/at/near" and place words (Kampung, Taman, Jalan...). 28 unit tests.
+
+## v22 (2026-11-24)
+- Analysis progress: spinner, "report N of M", elapsed seconds, Stop button, and cards appear one by one as each report finishes. Buttons are disabled while a batch runs. Each card shows how long its report took. (On-device Nano takes several seconds per report; this makes the wait visible.)
+
 ## v21 (2026-11-24)
 - Fix: release zips now include `.env.example` (earlier zips excluded every `.env*` file, so it was missing from the repo).
 - Clear first-run message when Firebase config is missing ("Create .env.local ... then restart ./run.sh") instead of the raw SDK error.

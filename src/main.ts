@@ -8,7 +8,7 @@ import flood from "../samples/flood.json";
 import landslide from "../samples/landslide.json";
 import quake from "../samples/quake.json";
 
-interface Stored { id: string; at: number; text: string; report: FieldReport; route: Route; note?: string; names?: string[] }
+interface Stored { id: string; at: number; text: string; report: FieldReport; route: Route; note?: string; names?: string[]; ms?: number }
 interface Person { id: string; name: string; nric: string; phone: string; special: string }
 
 const vault = new Vault(); // RAM only
@@ -48,6 +48,28 @@ const hazIcon = (h: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC
 const ULABEL: Record<number, string> = { 5: "Critical", 4: "High", 3: "Elevated", 2: "Moderate", 1: "Low" };
 const routeLabel = (r: Route) => (r === "on_device" ? "on-device (Nano)" : r === "rules" ? "rules (limited mode)" : "cloud");
 
+let job: { i: number; n: number; t1: number; stop: boolean } | null = null;
+let timer: number | undefined;
+const progressHtml = () => job
+  ? `<div class="progress"><span class="spin" aria-hidden="true"></span><span>Analysing report <b>${job.i}</b> of <b>${job.n}</b> on this device…
+     <b id="el">${Math.round((Date.now() - job.t1) / 1000)} s</b></span><button class="sec" id="stop">Stop</button></div>
+     <div class="mut">Gemini Nano runs on your computer, so this takes a few seconds per report. The first report is slowest because Chrome loads the model into memory.</div>`
+  : "";
+async function runBatch(texts: string[]) {
+  if (job || !texts.length) return;
+  job = { i: 0, n: texts.length, t1: Date.now(), stop: false };
+  timer = window.setInterval(() => { const el = document.getElementById("el"); if (el && job) el.textContent = Math.round((Date.now() - job.t1) / 1000) + " s"; }, 500);
+  try {
+    for (const t of texts) {
+      if (job.stop) break;
+      job.i++; job.t1 = Date.now();
+      await renderLaporan();
+      const r = await extractReport(t);
+      await put<Stored>("reports", { id: uid(), at: Date.now(), text: t, report: r.report, route: r.route, note: r.note, names: r.names, ms: Date.now() - job.t1 });
+    }
+  } finally { window.clearInterval(timer); job = null; await renderLaporan(); }
+}
+
 async function renderLaporan() {
   const items = (await all<Stored>("reports")).sort((a, b) => b.report.urgency - a.report.urgency || b.at - a.at);
   const crit = items.filter((i) => i.report.urgency >= 5).length, high = items.filter((i) => i.report.urgency === 4).length;
@@ -63,36 +85,28 @@ async function renderLaporan() {
     <div class="mut">Free text, English recommended. Separate several reports with a blank line.</div>
     <textarea id="txt" placeholder="e.g. Water rising fast in Kampung Pahi, 12 people trapped on a roof, one baby. Boat needed urgently."></textarea>
     <div class="btnrow">
-      <button class="act" id="add">Analyse &amp; save</button>
-      <button class="sec" id="imp">Import .txt</button><input id="file" type="file" accept=".txt,.md,.csv" hidden />
+      <button class="act" id="add" ${job ? "disabled" : ""}>Analyse &amp; save</button>
+      <button class="sec" id="imp" ${job ? "disabled" : ""}>Import .txt</button><input id="file" type="file" accept=".txt,.md,.csv" hidden />
       <span class="sep"></span>
-      <button class="sec" id="s1">Flood sample</button><button class="sec" id="s2">Landslide sample</button><button class="sec" id="s3">Quake sample</button>
+      <button class="sec" id="s1" ${job ? "disabled" : ""}>Flood sample</button><button class="sec" id="s2" ${job ? "disabled" : ""}>Landslide sample</button><button class="sec" id="s3" ${job ? "disabled" : ""}>Quake sample</button>
       <span class="sep"></span>
-      <button class="sec" id="clr">Clear all</button></div>
-    <div id="msg" class="mut"></div></section>
+      <button class="sec" id="clr" ${job ? "disabled" : ""}>Clear all</button></div>
+    <div id="msg" class="mut">${progressHtml()}</div></section>
   <h3>Priority board <span class="count">${items.length}</span></h3>
   ${items.map((i) => `<article class="card u${i.report.urgency}">
     <div class="ch"><span class="pill p${i.report.urgency}">${ULABEL[i.report.urgency] ?? "Urgency " + i.report.urgency} · ${i.report.urgency}</span>
       <span class="hz">${hazIcon(i.report.hazard)}${esc(i.report.hazard)}</span>
       <span class="loc">${esc(i.report.location_text || "location not stated")}${i.report.people_affected != null ? " · " + i.report.people_affected + " people" : ""}</span></div>
-    <div class="tags">${[...i.report.needs, ...i.report.vulnerable].map((t) => `<span class="tag">${esc(TAGNAME[t] ?? t)}</span>`).join("")}</div>
+    <div class="tags">${[...i.report.needs, ...i.report.vulnerable].map((t) => i.report.unconfirmed?.includes(t) ? `<span class="tag ai" title="Suggested by the on-device AI only; not confirmed by the rules">${esc(TAGNAME[t] ?? t)} ?</span>` : `<span class="tag">${esc(TAGNAME[t] ?? t)}</span>`).join("")}</div>
     <div class="ev">"${esc(i.report.evidence_quote)}"</div>
-    <div class="meta">Processed: ${routeLabel(i.route)}${i.note ? " · " + esc(i.note) : ""}</div></article>`).join("") || `<div class="empty">No reports yet.<br>Load a synthetic sample above to see the priority board.</div>`}`;
+    <div class="meta">Processed: ${routeLabel(i.route)}${i.ms ? " · " + (i.ms / 1000).toFixed(1) + " s" : ""}${i.note ? " · " + esc(i.note) : ""}</div></article>`).join("") || `<div class="empty">No reports yet.<br>Load a synthetic sample above to see the priority board.</div>`}`;
   const msg = document.getElementById("msg")!;
-  const submit = async (text: string) => {
-    msg.textContent = "Processing...";
-    const r = await extractReport(text);
-    await put<Stored>("reports", { id: uid(), at: Date.now(), text, report: r.report, route: r.route, note: r.note, names: r.names });
-    msg.textContent = ""; renderLaporan();
-  };
-  document.getElementById("add")!.onclick = async () => {
-    // Several reports can be pasted at once: separate them with a blank line.
-    for (const t of splitReports((document.getElementById("txt") as HTMLTextAreaElement).value)) await submit(t);
-  };
+  document.getElementById("stop")?.addEventListener("click", () => { if (job) job.stop = true; });
+  document.getElementById("add")!.onclick = () => runBatch(splitReports((document.getElementById("txt") as HTMLTextAreaElement).value)); // several reports: separate with a blank line
   const fileEl = document.getElementById("file") as HTMLInputElement;
   document.getElementById("imp")!.onclick = () => fileEl.click();
   fileEl.onchange = async () => { const f = fileEl.files?.[0]; if (f) { (document.getElementById("txt") as HTMLTextAreaElement).value = await f.text(); msg.textContent = `Loaded ${f.name}. Press "Analyse & save".`; } };
-  const load = (arr: string[]) => async () => { for (const t of arr) await submit(t); };
+  const load = (arr: string[]) => () => runBatch(arr);
   document.getElementById("s1")!.onclick = load(flood.reports);
   document.getElementById("s2")!.onclick = load(landslide.reports);
   document.getElementById("s3")!.onclick = load(quake.reports);

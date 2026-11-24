@@ -15,7 +15,7 @@ Every claim in the README and Devpost text must match a row below. "Pending" ite
 | Works offline | Done (tested) | `tests/e2e.mjs`: 0 external requests, reports saved |
 | No PII in cloud payloads (validated IDs, registered names, titled/patronymic names) | Done (tested), with limits | `tests/privacy.spec.ts`, `tests/e2e.mjs`; limits in ARCHITECTURE |
 | PII never falls back to the cloud | Done (design + code) | `ONLY_ON_DEVICE` mode; route check in `extractReport` |
-| No secrets in repo | Done at v21 (scan run) | `.gitignore`, `.env.example` only |
+| No secrets in repo | Done at v23 (scan run) | `.gitignore`, `.env.example` only |
 | Only synthetic data | Done | `samples/*.json` |
 | Pre-existing work disclosed | Done | `PRIOR_WORK.md` |
 | No third-party logos/brands implying affiliation | Done | UI shows "prototype, not an official system" |

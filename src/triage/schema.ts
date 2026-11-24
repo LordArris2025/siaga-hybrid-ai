@@ -10,6 +10,8 @@ export interface FieldReport {
   needs: (typeof NEEDS)[number][];
   urgency: 1 | 2 | 3 | 4 | 5;
   evidence_quote: string;
+  /** Flags proposed only by the on-device model that the rules could not confirm in the text. Shown as unconfirmed; they never raise urgency by more than one level. */
+  unconfirmed?: string[];
 }
 
 /** Extract the first JSON object from model text (on-device models may wrap JSON in prose or fences). */
@@ -17,10 +19,11 @@ export function parseJsonObject(text: string): unknown {
   const t = text.replace(/```(?:json)?/gi, "");
   const s = t.indexOf("{");
   if (s < 0) throw new Error("no JSON found");
+  const parse = (x: string) => { try { return JSON.parse(x); } catch { return JSON.parse(x.replace(/,\s*([}\]])/g, "$1")); } }; // small on-device models often leave trailing commas
   let depth = 0;
   for (let i = s; i < t.length; i++) {
     if (t[i] === "{") depth++;
-    else if (t[i] === "}" && --depth === 0) return JSON.parse(t.slice(s, i + 1));
+    else if (t[i] === "}" && --depth === 0) return parse(t.slice(s, i + 1));
   }
   throw new Error("incomplete JSON");
 }
