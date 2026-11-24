@@ -1,9 +1,9 @@
-# Evaluation results (v17)
+# Evaluation results (v20)
 
 ## Rule extractor (deterministic baseline and safety floor)
 Primary dataset: `eval/reports.json`, **20** hand-written synthetic English reports (including hard cases). Reproduce: `npx vite-node eval/run.ts`. A secondary Malay version of the same 20 reports is in `eval/reports_ms.json` (`npx vite-node eval/run.ts ms`).
 
-| Metric | English set (v17) | Malay set (v17) |
+| Metric | English set (v20) | Malay set (v17) |
 |---|---|---|
 | Hazard accuracy | 100.0% (20/20) | 95.0% (19/20) |
 | people_affected exact (13 labelled) | 84.6% (11/13) | 84.6% (11/13) |

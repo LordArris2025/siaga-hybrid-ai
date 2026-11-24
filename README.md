@@ -3,7 +3,7 @@
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v17 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v20 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
 ![Siaga priority board](docs/screenshots/01_reports.png)
 ![Wire view](docs/screenshots/02_wire_view.png)
@@ -29,6 +29,7 @@ Floods, landslides and earthquakes cut connectivity at the moment coordinators m
 `src/ai/client.ts`: `getAI`, `getGenerativeModel` with `InferenceMode.ONLY_ON_DEVICE` and `InferenceMode.ONLY_IN_CLOUD`, `initializeDeviceModel`, and `inferenceSource` checking.
 
 ## Run it
+Firebase and Gemini setup (free tier): [docs/SETUP_FIREBASE.md](docs/SETUP_FIREBASE.md).
 ```
 ./run.sh                       # macOS/Linux: installs dependencies, starts the dev server, opens Chrome (./run.sh stop to stop)
 # or by hand (any OS):

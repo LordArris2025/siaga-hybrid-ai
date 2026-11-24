@@ -51,10 +51,11 @@ SRC="$(dirname "$(find "$TMP" -maxdepth 3 -name VERSION -not -path '*/node_modul
 [ -f "$SRC/VERSION" ] || { echo "No VERSION file in zip: not a Siaga release"; exit 1; }
 NEW="$(tr -d '[:space:]' < "$SRC/VERSION")"
 
-# Safety: never let secrets into a release.
-if grep -rIlE --exclude=prepublic-check.sh --exclude=update_siaga.sh 'AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC )?PRIVATE KEY|FIREBASE_APPCHECK_DEBUG_TOKEN' "$SRC" >/dev/null 2>&1; then
+# Safety: never let secrets into a release. Looks for real key/token VALUES (a flag such as "...DEBUG_TOKEN = true" is not a secret).
+SECRET_RE="AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC )?PRIVATE KEY|APPCHECK_DEBUG_TOKEN[[:space:]]*[=:][[:space:]]*[\"'][0-9A-Fa-f-]{16,}"
+if grep -rIlE --exclude=prepublic-check.sh --exclude=update_siaga.sh "$SECRET_RE" "$SRC" >/dev/null 2>&1; then
   echo "STOP: the zip contains something that looks like a key or token:"
-  grep -rIlE --exclude=prepublic-check.sh --exclude=update_siaga.sh 'AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC )?PRIVATE KEY|FIREBASE_APPCHECK_DEBUG_TOKEN' "$SRC"; exit 1
+  grep -rIlE --exclude=prepublic-check.sh --exclude=update_siaga.sh "$SECRET_RE" "$SRC"; exit 1
 fi
 
 # Dry run: report only. Touches nothing (no repo creation, no copy, no commit, no push).

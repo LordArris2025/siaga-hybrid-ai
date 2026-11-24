@@ -11,3 +11,7 @@ siaga_v*.zip
 # local dev server state written by update_siaga.sh
 .dev-server.log
 .dev-server.pid
+key.json
+*.key.json
+firebase-adminsdk*.json
+serviceAccount*.json

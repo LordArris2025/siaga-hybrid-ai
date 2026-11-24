@@ -1,4 +1,14 @@
 # Changelog
+## v20 (2026-11-24)
+- Fix: the release secret scan (update_siaga.sh, scripts/prepublic-check.sh) flagged the App Check dev flag in client.ts. The scans now look for real key/token values (Google API keys, private keys, a debug token assigned a UUID string), not for a flag set to true. client.ts no longer contains the flag name as one literal. Run the pre-public check before making the repo public.
+
+## v19 (2026-11-24)
+- .gitignore: key.json, service-account and admin-SDK files can never be committed.
+
+## v18 (2026-11-24)
+- docs/SETUP_FIREBASE.md: step-by-step Firebase, Gemini Nano (Chrome flag) and App Check setup, hosting and troubleshooting.
+- App Check debug token is enabled in dev mode only (local testing against enforced App Check); no token is stored in the repo.
+
 ## v17 (2026-11-24)
 - Everything judges see is now English: UI text, all samples (flood, landslide, quake, 51-report pack, registry CSV, PDFs), the eval set and docs. Names keep Malaysian forms ("Mr Ahmad bin Hassan"); place names are unchanged.
 - Rules: broader English keyword coverage (hazards, needs, vulnerable groups, negations such as "no one was injured", gas leaks). The original Malay eval set is kept as eval/reports_ms.json (secondary).
