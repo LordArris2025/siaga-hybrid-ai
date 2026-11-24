@@ -65,6 +65,7 @@ const PREP = /\b(?:in|at|near|di)\s+([A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3})
 /**
  * Merge model output with rules.
  * - Flags (needs, vulnerable) the rules confirm are shown normally; flags only the model proposed are kept but marked `unconfirmed`.
+ * - If the model proposes more than three unconfirmed flags they are all discarded (counted in `discarded`).
  * - Urgency starts from the rule baseline; the model may raise it by at most one level (a small on-device model can over-flag), and it can never go below the rule floor.
  */
 export function mergeWithRules(model: FieldReport, source: string): FieldReport {
@@ -73,5 +74,8 @@ export function mergeWithRules(model: FieldReport, source: string): FieldReport 
   const vulnerable = [...new Set([...rules.vulnerable, ...model.vulnerable])] as FieldReport["vulnerable"];
   const unconfirmed = [...model.needs.filter((n) => !rules.needs.includes(n)), ...model.vulnerable.filter((v) => !rules.vulnerable.includes(v))];
   const urgency = Math.max(rules.urgency, Math.min(model.urgency, rules.urgency + 1)) as FieldReport["urgency"];
-  return { ...model, location_text: model.location_text || rules.location_text, needs, vulnerable, urgency, unconfirmed };
+  const base = { ...model, location_text: model.location_text || rules.location_text, urgency };
+  // More than three model-only flags is not credible for one short report: keep only what the rules confirm.
+  if (unconfirmed.length > 3) return { ...base, needs: rules.needs, vulnerable: rules.vulnerable, unconfirmed: [], discarded: unconfirmed.length };
+  return { ...base, needs, vulnerable, unconfirmed };
 }

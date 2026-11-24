@@ -7,6 +7,9 @@
 | Source code | This public repository (Apache-2.0) |
 | Platform | Web (Chrome desktop). iOS is not built; nothing in this repo claims it. |
 
+## Measured on a real machine
+Gemini Nano ran on desktop Chrome 158 (Apple Silicon) through Firebase AI Logic: all 6 sample flood reports were processed on-device, 7 to 24 s each. Details, including over-flagging we observed and how Siaga bounds it, are in [eval/RESULTS.md](eval/RESULTS.md).
+
 ## 2-minute way to try it
 1. Open the live link in **desktop Chrome**. Without Gemini Nano the app still works in a clearly labelled local-rules mode.
 2. **Status → Start Nano** (needs a click; the first run may download the model).

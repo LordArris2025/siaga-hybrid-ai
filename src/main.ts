@@ -8,7 +8,7 @@ import flood from "../samples/flood.json";
 import landslide from "../samples/landslide.json";
 import quake from "../samples/quake.json";
 
-interface Stored { id: string; at: number; text: string; report: FieldReport; route: Route; note?: string; names?: string[]; ms?: number }
+interface Stored { id: string; at: number; text: string; report: FieldReport; route: Route; note?: string; names?: string[]; ms?: number; timing?: { extract: number; names: number } }
 interface Person { id: string; name: string; nric: string; phone: string; special: string }
 
 const vault = new Vault(); // RAM only
@@ -65,7 +65,7 @@ async function runBatch(texts: string[]) {
       job.i++; job.t1 = Date.now();
       await renderLaporan();
       const r = await extractReport(t);
-      await put<Stored>("reports", { id: uid(), at: Date.now(), text: t, report: r.report, route: r.route, note: r.note, names: r.names, ms: Date.now() - job.t1 });
+      await put<Stored>("reports", { id: uid(), at: Date.now(), text: t, report: r.report, route: r.route, note: r.note, names: r.names, timing: r.timing, ms: Date.now() - job.t1 });
     }
   } finally { window.clearInterval(timer); job = null; await renderLaporan(); }
 }
@@ -99,7 +99,7 @@ async function renderLaporan() {
       <span class="loc">${esc(i.report.location_text || "location not stated")}${i.report.people_affected != null ? " · " + i.report.people_affected + " people" : ""}</span></div>
     <div class="tags">${[...i.report.needs, ...i.report.vulnerable].map((t) => i.report.unconfirmed?.includes(t) ? `<span class="tag ai" title="Suggested by the on-device AI only; not confirmed by the rules">${esc(TAGNAME[t] ?? t)} ?</span>` : `<span class="tag">${esc(TAGNAME[t] ?? t)}</span>`).join("")}</div>
     <div class="ev">"${esc(i.report.evidence_quote)}"</div>
-    <div class="meta">Processed: ${routeLabel(i.route)}${i.ms ? " · " + (i.ms / 1000).toFixed(1) + " s" : ""}${i.note ? " · " + esc(i.note) : ""}</div></article>`).join("") || `<div class="empty">No reports yet.<br>Load a synthetic sample above to see the priority board.</div>`}`;
+    <div class="meta">Processed: ${routeLabel(i.route)}${i.ms ? " · " + (i.ms / 1000).toFixed(1) + " s" : ""}${i.timing ? ` (extract ${(i.timing.extract / 1000).toFixed(1)} s, names ${(i.timing.names / 1000).toFixed(1)} s)` : ""}${i.report.discarded ? ` · ${i.report.discarded} unreliable AI flags ignored` : ""}${i.note ? " · " + esc(i.note) : ""}</div></article>`).join("") || `<div class="empty">No reports yet.<br>Load a synthetic sample above to see the priority board.</div>`}`;
   const msg = document.getElementById("msg")!;
   document.getElementById("stop")?.addEventListener("click", () => { if (job) job.stop = true; });
   document.getElementById("add")!.onclick = () => runBatch(splitReports((document.getElementById("txt") as HTMLTextAreaElement).value)); // several reports: separate with a blank line

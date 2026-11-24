@@ -14,7 +14,7 @@ export const CLOUD_MODEL = "gemini-3.5-flash-lite";
 const LANGS = { expectedInputs: [{ type: "text" as const, languages: ["en"] }], expectedOutputs: [{ type: "text" as const, languages: ["en"] }] };
 
 export type Route = "on_device" | "in_cloud" | "rules";
-export interface Extracted { report: FieldReport; route: Route; note?: string; names: string[] }
+export interface Extracted { report: FieldReport; route: Route; note?: string; names: string[]; timing?: { extract: number; names: number } }
 
 let _ai: ReturnType<typeof getAI> | null = null;
 let _extractModel: GenerativeModel | null = null;
@@ -64,11 +64,15 @@ export async function extractReport(text: string): Promise<Extracted> {
     try {
       let lastErr: Error = new Error("no attempt");
       for (let attempt = 0; attempt < 2; attempt++) { // one retry if the model returns malformed or invalid JSON
+        const t0 = performance.now();
         const res = await extractModel().generateContent(`${EXTRACT_SYSTEM}\n\nREPORT:\n${text}`);
+        const tExtract = performance.now() - t0;
         if (res.response.inferenceSource === InferenceSource.IN_CLOUD) throw new Error("content that may contain PII must not go to the cloud"); // defence in depth
         try {
           const report = mergeWithRules(validateReport(parseJsonObject(res.response.text()), text), text);
-          return { report, route: "on_device", names: await detectNames(text, true) };
+          const t1 = performance.now();
+          const names = await detectNames(text, true);
+          return { report, route: "on_device", names, timing: { extract: tExtract, names: performance.now() - t1 } };
         } catch (e) { lastErr = e as Error; }
       }
       throw lastErr;

@@ -1,4 +1,14 @@
 # Changelog
+## v26 (2026-11-24)
+- Docs: ARCHITECTURE gains "Reliability layers around Nano" (two passes, validation, over-flag guard, fallback, App Check, progress UI); TESTING updated.
+
+## v25 (2026-11-24)
+- Docs: USER_GUIDE now covers progress/Stop, per-report timing, "?" unconfirmed tags; SETUP_FIREBASE says the Chrome flag is optional; JUDGES.md notes the real Nano run.
+
+## v24 (2026-11-24)
+- Second real Nano run (all 6 flood reports on-device; see eval/RESULTS.md). When the model proposes more than three flags the rules cannot confirm, they are all discarded and the card says so.
+- Each card now shows where the time went (extract vs name detection) so the slowest step is measurable.
+
 ## v23 (2026-11-24)
 - First real Gemini Nano run informed this release (see eval/RESULTS.md): one malformed-JSON fallback and one over-flagged report.
 - Trailing-comma repair and one retry for malformed model JSON.

@@ -17,10 +17,19 @@ describe("rules", () => {
   it("model can raise urgency by at most one level over the rules baseline", () => {
     const plain = "Kg Tok Bali: houses were damaged by the flood, 5 families have nowhere to live. They are hungry and need drinking water.";
     const base = ruleExtract(plain);
-    const hallucinated = { ...base, urgency: 5 as const, vulnerable: ["elderly", "infant", "oku", "pregnant"] as const, needs: [...base.needs, "medical", "evacuate"] as typeof base.needs };
+    const hallucinated = { ...base, urgency: 5 as const, vulnerable: ["elderly"] as const, needs: [...base.needs, "medical", "evacuate"] as typeof base.needs };
     const m = mergeWithRules(hallucinated as never, plain);
     expect(m.urgency).toBeLessThanOrEqual(base.urgency + 1);
-    expect(m.unconfirmed).toEqual(expect.arrayContaining(["medical", "evacuate", "elderly", "infant"]));
+    expect(m.unconfirmed).toEqual(expect.arrayContaining(["medical", "evacuate", "elderly"]));
+  });
+  it("discards model-only flags when there are too many to be credible", () => {
+    const plain = "The water is slowly receding on Jalan Kuala, no injuries, they only need help cleaning mud after the flood.";
+    const base = ruleExtract(plain);
+    const model = { ...base, urgency: 2 as const, needs: ["evacuate", "medical", "food", "water", "shelter", "rescue"] as typeof base.needs };
+    const m = mergeWithRules(model as never, plain);
+    expect(m.needs).toEqual(base.needs);
+    expect(m.unconfirmed).toEqual([]);
+    expect(m.discarded).toBeGreaterThan(3);
   });
   it("repairs trailing commas in model JSON", () => {
     expect(parseJsonObject('{"needs": ["a", "b", ], "urgency": 3,}')).toEqual({ needs: ["a", "b"], urgency: 3 });

@@ -12,6 +12,8 @@ export interface FieldReport {
   evidence_quote: string;
   /** Flags proposed only by the on-device model that the rules could not confirm in the text. Shown as unconfirmed; they never raise urgency by more than one level. */
   unconfirmed?: string[];
+  /** Number of model-only flags thrown away because there were too many to be credible (small models sometimes tick every box). */
+  discarded?: number;
 }
 
 /** Extract the first JSON object from model text (on-device models may wrap JSON in prose or fences). */

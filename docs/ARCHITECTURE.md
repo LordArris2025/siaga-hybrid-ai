@@ -39,6 +39,14 @@ Wire view shows payload → leakCheck → user approves → Gemini cloud (ONLY_I
 ## How the model and rules are combined
 Nano proposes a structured report; the deterministic rules check it. Flags confirmed by the rules are shown normally; flags only the model proposed are shown as unconfirmed. Urgency starts at the rule baseline, the model can raise it by at most one level, and it can never go below the rule floor. This bounds over-triage by a small on-device model (observed in the first real run, see `eval/RESULTS.md`).
 
+## Reliability layers around Nano
+- **Two on-device passes per report:** (1) structured extraction, (2) name detection for masking. Both are `ONLY_ON_DEVICE`. Timing of each is shown on the card.
+- **Validation:** JSON is repaired (trailing commas) and retried once; each model claim needs a verbatim evidence quote or it is dropped.
+- **Over-flag guard:** more than three model-only flags are all discarded (the card says how many).
+- **Fallback:** if Nano is unavailable or fails, the rule extractor runs (limited mode); it also sets the urgency floor.
+- **App Check:** AI Logic calls are protected by App Check (reCAPTCHA Enterprise; debug token in dev only, never committed). Setup: `docs/SETUP_FIREBASE.md`.
+- **UI:** reports run sequentially with a progress spinner, elapsed time and a Stop button (`src/main.ts`, `runBatch`).
+
 ## Known limitations
 - **Nano availability:** Chrome desktop only; needs a model download and roughly 22 GB free disk; not in mobile Chrome. If unavailable, the app uses limited rules mode.
 - **Language:** Chrome's Prompt API lists English, Spanish and Japanese. The app, samples and eval are English. Malay input is not guaranteed on Nano; the rules also contain Malay keywords as a secondary, lightly tested extra, and always supply the safety floor.
