@@ -1,4 +1,8 @@
 # Changelog
+## v21 (2026-11-24)
+- Fix: release zips now include `.env.example` (earlier zips excluded every `.env*` file, so it was missing from the repo).
+- Clear first-run message when Firebase config is missing ("Create .env.local ... then restart ./run.sh") instead of the raw SDK error.
+
 ## v20 (2026-11-24)
 - Fix: the release secret scan (update_siaga.sh, scripts/prepublic-check.sh) flagged the App Check dev flag in client.ts. The scans now look for real key/token values (Google API keys, private keys, a debug token assigned a UUID string), not for a flag set to true. client.ts no longer contains the flag name as one literal. Run the pre-public check before making the repo public.
 

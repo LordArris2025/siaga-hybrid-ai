@@ -158,7 +158,13 @@ function renderStatus() {
   document.getElementById("nn")!.onclick = async () => {
     const p = document.getElementById("np")!;
     try { await initOnDevice((x) => (p.textContent = ` ${Math.round(x * 100)}%`)); nanoState = "ready"; p.textContent = " ready"; }
-    catch (e) { nanoState = "failed"; p.textContent = " failed: " + (e as Error).message; }
+    catch (e) {
+      nanoState = "failed";
+      const m = (e as Error).message;
+      p.textContent = !firebaseConfigured() || /no-api-key|apiKey/i.test(m)
+        ? " Firebase config is missing. Create .env.local with your Firebase web config (see docs/SETUP_FIREBASE.md), then restart ./run.sh."
+        : " failed: " + m;
+    }
     badges();
   };
   document.getElementById("so")!.onclick = () => { simOffline = !simOffline; badges(); renderStatus(); };
