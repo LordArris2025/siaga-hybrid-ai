@@ -25,4 +25,4 @@ See [COMPLIANCE.md](COMPLIANCE.md) for the full table with status (Done / Pendin
 - **Quality of the idea:** hybrid inference driven by real constraints (offline + privacy + long context). Honest limits are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations).
 
 ## Honest limits (read before judging)
-Gemini Nano on the web runs only in desktop Chrome and officially lists English, Spanish and Japanese; Malay quality is measured, not assumed, in [eval/RESULTS.md](eval/RESULTS.md). Bare personal names with no title or patronymic rely on the on-device model pass, which is not yet measured. Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations).
+Gemini Nano on the web runs only in desktop Chrome and officially lists English, Spanish and Japanese, so Siaga's samples and UI are English. Malay field reports are only handled by the keyword rules (secondary test set in [eval/RESULTS.md](eval/RESULTS.md)). Bare personal names with no title or patronymic rely on the on-device model pass, which is not yet measured. Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations).

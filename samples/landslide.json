@@ -1,4 +1,8 @@
-{ "note": "SYNTHETIC", "reports": [
-  "Tanah runtuh di Jalan Gunung Raya, 3 buah kereta tertimbus, tiada bayangan mangsa, perlu penyelamat segera.",
-  "Kg Bukit Tinggi, tanah jerlus berhampiran 8 buah rumah, 20 orang perlu pindah malam ini, ada warga emas.",
-  "Jalan ke ladang tersekat akibat tanah runtuh kecil, tiada orang cedera." ] }
+{
+  "note": "SYNTHETIC",
+  "reports": [
+    "Landslide on Jalan Gunung Raya, 3 cars buried, rescuers needed urgently.",
+    "Kg Bukit Tinggi: the ground has collapsed near 8 houses in a landslide, 20 people need to evacuate tonight, including an elderly resident.",
+    "The road to the farm is blocked by a small landslide, no one was injured."
+  ]
+}

@@ -38,9 +38,9 @@ Wire view shows payload → leakCheck → user approves → Gemini cloud (ONLY_I
 
 ## Known limitations
 - **Nano availability:** Chrome desktop only; needs a model download and roughly 22 GB free disk; not in mobile Chrome. If unavailable, the app uses limited rules mode.
-- **Language:** Chrome's Prompt API lists English, Spanish and Japanese. Malay input is not guaranteed; measured quality is reported in `eval/RESULTS.md`, and rules supply a safety floor.
+- **Language:** Chrome's Prompt API lists English, Spanish and Japanese. The app, samples and eval are English. Malay input is not guaranteed on Nano; the rules also contain Malay keywords as a secondary, lightly tested extra, and always supply the safety floor.
 - **On-device context:** single turn, about 9,216 tokens on web. Reports are short; long inputs are not sent to Nano.
-- **PII coverage:** validated IDs, phones, cards, e-mails and names in the shelter register are masked. Names inside free text are masked when introduced by a title or Malay patronymic (e.g. "Encik Ali bin Abu", "Dr Lim", "Rosli bin Abu"), by rules, and, when Nano is usable, by an on-device name-extraction pass (verbatim-checked). **Still not detected: a bare name with no title or patronymic if Nano is unavailable or misses it, street addresses, and free-text medical details.** Place names are deliberately kept (needed for response). Do not enter real data.
+- **PII coverage:** validated IDs, phones, cards, e-mails and names in the shelter register are masked. Names inside free text are masked when introduced by a title or a Malay-style patronymic (e.g. "Mr Ali bin Abu", "Dr Lim", "Rosli bin Abu"), by rules, and, when Nano is usable, by an on-device name-extraction pass (verbatim-checked). **Still not detected: a bare name with no title or patronymic if Nano is unavailable or misses it, street addresses, and free-text medical details.** Place names are deliberately kept (needed for response). Do not enter real data.
 - **Prompt injection:** report text goes into a prompt; model output is validated against a strict schema, and urgency cannot fall below the rule floor, but the model could still mis-extract adversarial text.
 - **Cloud quota:** subject to Firebase AI Logic rate limits; errors are shown to the user.
 - **Not an official system:** decision support only.

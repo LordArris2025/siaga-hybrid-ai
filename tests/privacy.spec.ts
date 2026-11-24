@@ -68,3 +68,27 @@ describe("free-text names", () => {
     expect(validateModelNames(["Ali", "Zorro", 5, "ali ", "a1"], "Ali sakit")).toEqual(["Ali"]);
   });
 });
+
+import { ruleExtract } from "../src/triage/rules";
+import { parseCsv } from "../src/csv";
+describe("regressions found with the sample pack", () => {
+  it("'bantuan' is not 'tua'; 'tiada kecederaan' is not an injury", () => {
+    const r = ruleExtract("Air surut perlahan di Jalan Kuala, tiada kecederaan, hanya perlukan bantuan membersihkan lumpur.");
+    expect(r.vulnerable).toEqual([]); expect(r.needs).not.toContain("medical"); expect(r.urgency).toBeLessThanOrEqual(2);
+  });
+  it("catches informal and trapped-people wording", () => {
+    expect(ruleExtract("tlg!! air naik skrg kt kg pahi.. 5 org atas bumbung. ada baby").urgency).toBe(5);
+    expect(ruleExtract("nenek 80thn x boleh jln, air dah msk umah").urgency).toBe(5);
+  });
+  it("masks house-number addresses, card numbers keep spacing, 'Saya <Name>'", () => {
+    const v = new Vault();
+    const c = v.sanitize("Alamat: No 14, Jalan Melati 3, Taman Melati. Kad 4111 1111 1111 1111 untuk Saya Siti.");
+    expect(c).toContain("[ADDRESS_1]"); expect(c).toContain("Taman Melati"); expect(c).toMatch(/\[CARD_1\] untuk/); expect(c).not.toMatch(/Siti|Melati 3/);
+  });
+});
+describe("csv", () => {
+  it("parses quoted fields and header", () => {
+    expect(parseCsv('name,nric,special\n"Lim, Wei",810717-07-1189,"asma; ""berat"""\nAli,,\n')).toEqual([
+      { name: "Lim, Wei", nric: "810717-07-1189", special: 'asma; "berat"' }, { name: "Ali", nric: "", special: "" }]);
+  });
+});

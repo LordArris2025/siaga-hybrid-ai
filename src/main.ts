@@ -1,4 +1,6 @@
 import { all, clear, put, uid } from "./storage";
+import { splitReports } from "./splitReports";
+import { parseCsv } from "./csv";
 import { extractReport, buildPayload, sitrep, initOnDevice, firebaseConfigured, type Route } from "./ai/client";
 import type { FieldReport } from "./triage/schema";
 import { Vault } from "./privacy/vault";
@@ -20,9 +22,9 @@ const online = () => navigator.onLine && !simOffline;
 
 function badges() {
   const n = document.getElementById("net")!, a = document.getElementById("nano")!;
-  n.textContent = online() ? "ONLINE" : "OFFLINE · everything on-device";
+  n.textContent = online() ? "Online" : "Offline · everything on-device";
   n.className = "badge " + (online() ? "b-ok" : "b-warn");
-  a.textContent = nanoState === "ready" ? "Nano: ready" : nanoState === "failed" ? "Nano: unavailable · limited mode" : "Nano: not started";
+  a.textContent = nanoState === "ready" ? "On-device AI ready" : nanoState === "failed" ? "On-device AI unavailable · limited mode" : "On-device AI not started";
   a.className = "badge " + (nanoState === "ready" ? "b-ok" : nanoState === "failed" ? "b-bad" : "b-warn");
 }
 window.addEventListener("online", () => { badges(); render(); });
@@ -35,22 +37,47 @@ function nav() {
   el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { tab = (b as HTMLElement).dataset.k!; nav(); render(); }));
 }
 
+const ICON: Record<string, string> = {
+  flood: '<path d="M3 8c2 0 2-1.5 4.5-1.5S10 8 12 8s2-1.5 4.5-1.5S19 8 21 8M3 13c2 0 2-1.5 4.5-1.5S10 13 12 13s2-1.5 4.5-1.5S19 13 21 13M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18"/>',
+  landslide: '<path d="M3 19l6-11 4 6 2-3 6 8z"/><path d="M5 5l2 1M9 3l1 2"/>',
+  earthquake: '<path d="M2 12h4l2-6 4 12 3-9 2 3h5"/>',
+  other: '<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16v.5"/>',
+};
+const TAGNAME: Record<string, string> = { oku: "disability", elderly: "elderly", infant: "infant", pregnant: "pregnant" };
+const hazIcon = (h: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[h] ?? ICON.other}</svg>`;
+const ULABEL: Record<number, string> = { 5: "Critical", 4: "High", 3: "Elevated", 2: "Moderate", 1: "Low" };
 const routeLabel = (r: Route) => (r === "on_device" ? "on-device (Nano)" : r === "rules" ? "rules (limited mode)" : "cloud");
 
 async function renderLaporan() {
   const items = (await all<Stored>("reports")).sort((a, b) => b.report.urgency - a.report.urgency || b.at - a.at);
+  const crit = items.filter((i) => i.report.urgency >= 5).length, high = items.filter((i) => i.report.urgency === 4).length;
+  const ppl = items.reduce((t, i) => t + (i.report.people_affected ?? 0), 0);
   view.innerHTML = `
-  <div class="card"><b>New field report</b>
-    <textarea id="txt" placeholder="Type a free-text field report (Malay or English)..."></textarea>
-    <button class="act" id="add">Analyse &amp; save</button>
-    <button class="sec" id="s1">Load flood sample</button><button class="sec" id="s2">Load landslide sample</button><button class="sec" id="s3">Load quake sample</button>
-    <button class="sec" id="clr">Clear</button><div id="msg" class="mut"></div></div>
-  <h3>Priority board (${items.length})</h3>
-  ${items.map((i) => `<div class="card u${i.report.urgency}"><b>Urgency ${i.report.urgency}</b> · ${esc(i.report.hazard)} · ${esc(i.report.location_text || "location not stated")}
-    ${i.report.people_affected != null ? ` · ${i.report.people_affected} people` : ""}<br>
-    ${[...i.report.needs, ...i.report.vulnerable].map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
-    <div class="mut">Processed: ${routeLabel(i.route)}${i.note ? " · " + esc(i.note) : ""}</div>
-    <div class="mut">Evidence: "${esc(i.report.evidence_quote)}"</div></div>`).join("") || `<p class="mut">No reports yet. Load a synthetic sample to try it.</p>`}`;
+  <div class="stats">
+    <div class="stat"><div class="n">${items.length}</div><div class="l">Reports received</div></div>
+    <div class="stat crit"><div class="n">${crit}</div><div class="l">Critical (urgency 5)</div></div>
+    <div class="stat high"><div class="n">${high}</div><div class="l">High (urgency 4)</div></div>
+    <div class="stat"><div class="n">${ppl}</div><div class="l">People affected (stated)</div></div>
+  </div>
+  <section class="panel"><h2>New field report</h2>
+    <div class="mut">Free text, English recommended. Separate several reports with a blank line.</div>
+    <textarea id="txt" placeholder="e.g. Water rising fast in Kampung Pahi, 12 people trapped on a roof, one baby. Boat needed urgently."></textarea>
+    <div class="btnrow">
+      <button class="act" id="add">Analyse &amp; save</button>
+      <button class="sec" id="imp">Import .txt</button><input id="file" type="file" accept=".txt,.md,.csv" hidden />
+      <span class="sep"></span>
+      <button class="sec" id="s1">Flood sample</button><button class="sec" id="s2">Landslide sample</button><button class="sec" id="s3">Quake sample</button>
+      <span class="sep"></span>
+      <button class="sec" id="clr">Clear all</button></div>
+    <div id="msg" class="mut"></div></section>
+  <h3>Priority board <span class="count">${items.length}</span></h3>
+  ${items.map((i) => `<article class="card u${i.report.urgency}">
+    <div class="ch"><span class="pill p${i.report.urgency}">${ULABEL[i.report.urgency] ?? "Urgency " + i.report.urgency} · ${i.report.urgency}</span>
+      <span class="hz">${hazIcon(i.report.hazard)}${esc(i.report.hazard)}</span>
+      <span class="loc">${esc(i.report.location_text || "location not stated")}${i.report.people_affected != null ? " · " + i.report.people_affected + " people" : ""}</span></div>
+    <div class="tags">${[...i.report.needs, ...i.report.vulnerable].map((t) => `<span class="tag">${esc(TAGNAME[t] ?? t)}</span>`).join("")}</div>
+    <div class="ev">"${esc(i.report.evidence_quote)}"</div>
+    <div class="meta">Processed: ${routeLabel(i.route)}${i.note ? " · " + esc(i.note) : ""}</div></article>`).join("") || `<div class="empty">No reports yet.<br>Load a synthetic sample above to see the priority board.</div>`}`;
   const msg = document.getElementById("msg")!;
   const submit = async (text: string) => {
     msg.textContent = "Processing...";
@@ -58,7 +85,13 @@ async function renderLaporan() {
     await put<Stored>("reports", { id: uid(), at: Date.now(), text, report: r.report, route: r.route, note: r.note, names: r.names });
     msg.textContent = ""; renderLaporan();
   };
-  document.getElementById("add")!.onclick = async () => { const t = (document.getElementById("txt") as HTMLTextAreaElement).value.trim(); if (t) await submit(t); };
+  document.getElementById("add")!.onclick = async () => {
+    // Several reports can be pasted at once: separate them with a blank line.
+    for (const t of splitReports((document.getElementById("txt") as HTMLTextAreaElement).value)) await submit(t);
+  };
+  const fileEl = document.getElementById("file") as HTMLInputElement;
+  document.getElementById("imp")!.onclick = () => fileEl.click();
+  fileEl.onchange = async () => { const f = fileEl.files?.[0]; if (f) { (document.getElementById("txt") as HTMLTextAreaElement).value = await f.text(); msg.textContent = `Loaded ${f.name}. Press "Analyse & save".`; } };
   const load = (arr: string[]) => async () => { for (const t of arr) await submit(t); };
   document.getElementById("s1")!.onclick = load(flood.reports);
   document.getElementById("s2")!.onclick = load(landslide.reports);
@@ -70,13 +103,23 @@ async function renderDaftar() {
   const people = await all<Person>("registry");
   people.forEach((p) => vault.registerName(p.name));
   view.innerHTML = `
-  <div class="card"><b>Shelter register</b> <span class="mut">(stored on this device only; use FICTIONAL data)</span>
+  <section class="panel"><h2>Shelter register</h2>
+    <div class="mut">Stored on this device only. Use FICTIONAL data. Registered names are masked in every report.</div>
     <div class="row"><input id="n" placeholder="Name" /><input id="ic" placeholder="NRIC" /><input id="tl" placeholder="Phone" /><input id="kh" placeholder="Special condition" /></div>
-    <button class="act" id="ad">Add</button><button class="sec" id="ld">Load sample register</button><button class="sec" id="cl">Clear</button></div>
-  ${people.map((p) => `<div class="card"><b>${esc(p.name)}</b> · ${esc(p.nric)} · ${esc(p.phone)} · ${esc(p.special)}</div>`).join("") || `<p class="mut">No records.</p>`}`;
+    <div class="btnrow"><button class="act" id="ad">Add person</button><button class="sec" id="ld">Load sample register</button><button class="sec" id="impc">Import CSV</button><input id="filec" type="file" accept=".csv" hidden /><span class="sep"></span><button class="sec" id="cl">Clear all</button></div></section>
+  <h3>Register <span class="count">${people.length}</span></h3>
+  ${people.length ? `<div class="panel regwrap"><table class="reg"><thead><tr><th>Name</th><th>NRIC</th><th>Phone</th><th>Special condition</th></tr></thead><tbody>
+    ${people.map((p) => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.nric)}</td><td>${esc(p.phone)}</td><td>${esc(p.special)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">No records yet.</div>`}`;
   const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
   document.getElementById("ad")!.onclick = async () => { if (!v("n")) return; await put<Person>("registry", { id: uid(), name: v("n"), nric: v("ic"), phone: v("tl"), special: v("kh") }); renderDaftar(); };
   document.getElementById("ld")!.onclick = async () => { for (const p of flood.registry) await put<Person>("registry", { id: uid(), ...p }); renderDaftar(); };
+  const fc = document.getElementById("filec") as HTMLInputElement;
+  document.getElementById("impc")!.onclick = () => fc.click();
+  fc.onchange = async () => {
+    const f = fc.files?.[0]; if (!f) return;
+    for (const r of parseCsv(await f.text())) if (r.name) await put<Person>("registry", { id: uid(), name: r.name, nric: r.nric ?? "", phone: r.phone ?? "", special: r.special ?? "" });
+    renderDaftar();
+  };
   document.getElementById("cl")!.onclick = async () => { await clear("registry"); renderDaftar(); };
 }
 
@@ -87,13 +130,14 @@ async function renderSitrep() {
   reports.forEach((r) => r.names?.forEach((n) => vault.registerName(n))); // names learned when each report was saved
   const { payload, leak } = buildPayload(reports.map((r) => r.text), vault);
   view.innerHTML = `
-  <div class="card"><b>Wire view: exactly what would leave this device</b>
-    <p class="mut">Personal data has been replaced by tokens. The original text stays on the device.</p>
+  <section class="panel"><h2>Wire view: exactly what would leave this device</h2>
+    <div class="mut">Personal data has been replaced by tokens. The original text never leaves the device.</div>
+    <div class="flow"><span><b>1</b> Field reports</span><i>→</i><span><b>2</b> Masked on device</span><i>→</i><span><b>3</b> You approve</span><i>→</i><span><b>4</b> Cloud sitrep</span></div>
     <pre>${esc(payload) || "(no reports)"}</pre>
-    <div class="${leak.ok ? "ok" : "bad"}">leakCheck: ${leak.ok ? "PASS, 0 PII detected" : "BLOCKED: " + esc(leak.findings.join("; "))}</div>
+    <div class="gate ${leak.ok ? "ok" : "bad"}">leakCheck: ${leak.ok ? "PASS, 0 PII detected" : "BLOCKED: " + esc(leak.findings.join("; "))}</div><br>
     <button class="act" id="go" ${!reports.length || !leak.ok || !online() || !firebaseConfigured() ? "disabled" : ""}>I approve: send to cloud &amp; generate sitrep</button>
-    <div class="mut">${!online() ? "Offline: cloud sitrep waits for a connection." : !firebaseConfigured() ? "Firebase is not configured (.env.local)." : ""}</div></div>
-  <div class="card"><b>Sitrep</b><pre id="out">${esc(lastSitrep) || "(not generated yet)"}</pre></div>`;
+    <div class="mut">${!online() ? "Offline: the cloud sitrep waits for a connection." : !firebaseConfigured() ? "Firebase is not configured (.env.local)." : ""}</div></section>
+  <section class="panel"><h2>Situation report</h2><pre id="out">${esc(lastSitrep) || "(not generated yet)"}</pre></section>`;
   document.getElementById("go")!.onclick = async () => {
     const out = document.getElementById("out")!; out.textContent = "Generating...";
     try { lastSitrep = (await sitrep(payload, vault)).text; } catch (e) { lastSitrep = "Error: " + (e as Error).message; }
@@ -103,12 +147,14 @@ async function renderSitrep() {
 
 function renderStatus() {
   view.innerHTML = `
-  <div class="card"><b>Gemini Nano (on-device)</b>
-    <p class="mut">Desktop Chrome only. A user click is required to download the model.</p>
-    <button class="act" id="nn">Start Nano</button><span id="np" class="mut"></span></div>
-  <div class="card"><b>Network outage simulation</b> <p class="mut">For demos; DevTools Network → Offline also works.</p>
-    <button class="act" id="so">${simOffline ? "Reconnect" : "Disconnect"}</button></div>
-  <div class="card mut">Firebase: ${firebaseConfigured() ? "configured" : "not configured (rules mode only)"} · Siaga is a contest prototype, not a substitute for the authorities. All demo data is synthetic.</div>`;
+  <section class="panel"><h2>Gemini Nano (on-device AI)</h2>
+    <div class="mut">Desktop Chrome only. A click is required to download the model the first time.</div>
+    <button class="act" id="nn">Start Nano</button><span id="np" class="mut"></span></section>
+  <section class="panel"><h2>Network outage simulation</h2>
+    <div class="mut">For demos. DevTools → Network → Offline also works.</div>
+    <button class="act" id="so">${simOffline ? "Reconnect" : "Disconnect"}</button></section>
+  <section class="panel"><h2>Cloud</h2>
+    <div class="mut">Firebase: ${firebaseConfigured() ? "configured" : "not configured (rules mode only)"}.</div></section>`;
   document.getElementById("nn")!.onclick = async () => {
     const p = document.getElementById("np")!;
     try { await initOnDevice((x) => (p.textContent = ` ${Math.round(x * 100)}%`)); nanoState = "ready"; p.textContent = " ready"; }

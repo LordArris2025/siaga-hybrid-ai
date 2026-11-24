@@ -15,10 +15,13 @@ const NAME = `${WORD}(?:\\s+(?:${LINK}\\s+)?${WORD}){0,4}`;
 const WITH_TITLE = new RegExp(`(?<!${PLACE_CI}\\s)\\b${TITLE}\\s+(${NAME})`, "g");
 const PATRONYMIC = new RegExp(`(?<!${PLACE_CI}\\s)\\b(?!${TITLE}\\s)(${WORD}(?:\\s+${WORD}){0,2}\\s+${LINK}\\s+${WORD}(?:\\s+${WORD}){0,2})`, "g");
 
+const INTRO = new RegExp(`\\b(?:${["Saya", "Nama saya", "Nama", "Name", "My name is", "I am", "Aku"].map(ci).join("|")})\\s*[:\\-]?\\s+(${WORD}(?:\\s+(?:${LINK}\\s+)?${WORD}){0,3})`, "g");
+
 /** Returns distinct name strings (without the title) found in the text, longest first. */
 export function scanNames(text: string): string[] {
   const found = new Set<string>();
   for (const m of text.matchAll(WITH_TITLE)) found.add(m[1].trim());
+  for (const m of text.matchAll(INTRO)) found.add(m[1].trim());
   for (const m of text.matchAll(PATRONYMIC)) found.add(m[1].trim());
   return [...found].filter((n) => n.length >= 2).sort((a, b) => b.length - a.length);
 }

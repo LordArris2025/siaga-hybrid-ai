@@ -1,0 +1,6 @@
+[
+ {"file":"landslide_usgs_castaic","kind":"landslide","title":"Shallow landslides above Interstate 5 near Castaic, California (January 2005)","author":"Jonathan Godt, USGS Landslide Hazards Program","source":"https://www.usgs.gov/media/images/ls-rainfall-induced-landslides","licence":"Public Domain (as stated on the USGS page)","accessed":"2026-11-23"},
+ {"file":"flood_usgs_souris","kind":"flood","title":"Souris River flooding land in North Dakota (2011)","author":"Joel M. Galloway, USGS Dakota Water Science Center","source":"https://www.usgs.gov/media/images/souris-river-flooding-0","licence":"Public Domain (as stated on the USGS page)","accessed":"2026-11-23"},
+ {"file":"flood_usgs_kennebunk","kind":"flood","title":"Flooding on the Kennebunk River, Maine (February 2010)","author":"Nicholas Stasulis, USGS New England Water Science Center","source":"https://www.usgs.gov/media/images/flooding-kennebunk-river","licence":"Public Domain (as stated on the USGS page)","accessed":"2026-11-23"},
+ {"file":"quake_usgs_longbeach","kind":"quake","title":"Long Beach earthquake: damaged building (1933)","author":"Griffin Family, via USGS","source":"https://www.usgs.gov/media/images/long-beach-earthquake-damaged-building","licence":"Public Domain (as stated on the USGS page)","accessed":"2026-11-23"}
+]

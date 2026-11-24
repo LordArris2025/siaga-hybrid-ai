@@ -16,8 +16,8 @@ export function leakCheck(payload: string, vault: Vault): LeakResult {
   for (const { type, value } of vault.originals()) {
     if (type === "NAME") {
       if (lower.includes(value.trim().toLowerCase())) findings.push("original name still present");
-    } else if (type === "EMAIL") {
-      if (lower.includes(value.toLowerCase())) findings.push("original e-mail still present");
+    } else if (type === "EMAIL" || type === "ADDRESS") {
+      if (lower.includes(value.toLowerCase())) findings.push(`original ${type} still present`);
     } else {
       const vd = digits(value);
       if (vd.length >= 8 && pd.includes(vd)) findings.push(`original ${type} still present`);

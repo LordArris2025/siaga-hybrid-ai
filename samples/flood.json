@@ -1,15 +1,25 @@
 {
   "note": "ALL DATA IS SYNTHETIC. Names, ID numbers and phone numbers do not refer to anyone.",
   "reports": [
-    "Air naik pantas di Kampung Pahi, 12 orang terperangkap di bumbung, ada bayi dan seorang warga emas. Perlu bot segera.",
-    "Jalan ke Taman Seri Murni sudah tenggelam, lebih kurang 30 orang perlu pindah, ada 2 orang OKU kerusi roda.",
-    "Kg Tok Bali, rumah roboh, 5 keluarga tiada tempat tinggal, mereka lapar dan perlukan air minum.",
-    "Puan Siti Aminah (IC 900101-14-5678, tel 012-345 6789) mengandung 8 bulan di Kampung Pahi, perlu dihantar ke klinik, air sudah paras lutut.",
-    "Encik Roslan bin Ahmad (IC 750315-03-1234) pesakit dialisis di Taman Seri Murni, perlukan pengangkutan ke hospital esok pagi.",
-    "Air surut perlahan di Jalan Kuala, tiada kecederaan, hanya perlukan bantuan membersihkan lumpur."
+    "Water is rising fast in Kampung Pahi, 12 people are trapped on the roof of a house, including a baby and an elderly woman. A boat is needed urgently.",
+    "The road to Taman Seri Murni is already under water, about 30 people need to be evacuated, 2 of them are in wheelchairs.",
+    "Kg Tok Bali: houses were damaged by the flood, 5 families have nowhere to live. They are hungry and need drinking water.",
+    "Mrs Siti Aminah (IC 900101-14-5678, tel 012-345 6789) is 8 months pregnant in Kampung Pahi and must be taken to a clinic. The water is knee-deep.",
+    "Mr Roslan bin Ahmad (IC 750315-03-1234) is a dialysis patient in Taman Seri Murni and needs transport to hospital tomorrow morning. The flood has closed the road.",
+    "The water is slowly receding on Jalan Kuala, no injuries, they only need help cleaning mud after the flood."
   ],
   "registry": [
-    { "name": "Siti Aminah", "nric": "900101-14-5678", "phone": "012-345 6789", "special": "pregnant" },
-    { "name": "Roslan bin Ahmad", "nric": "750315-03-1234", "phone": "011-2345 6789", "special": "dialysis" }
+    {
+      "name": "Siti Aminah",
+      "nric": "900101-14-5678",
+      "phone": "012-345 6789",
+      "special": "pregnant"
+    },
+    {
+      "name": "Roslan bin Ahmad",
+      "nric": "750315-03-1234",
+      "phone": "011-2345 6789",
+      "special": "dialysis"
+    }
   ]
 }

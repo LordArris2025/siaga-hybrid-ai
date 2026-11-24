@@ -3,16 +3,25 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Siaga</title>
+<meta name="description" content="Siaga: offline-first disaster field-report triage with on-device privacy protection." />
+<title>Siaga · Disaster Field-Report Triage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2540'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V9z' fill='none' stroke='%2322d3b0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 16l3 3 5-6' fill='none' stroke='%2322d3b0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-<header>
-  <h1>Siaga <small>prototype · not an official system · call 999 in an emergency</small></h1>
-  <div id="badges"><span id="net" class="badge"></span><span id="nano" class="badge"></span></div>
-</header>
-<nav id="tabs"></nav>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12385f"/><path d="M16 6l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V9z" fill="none" stroke="#22d3b0" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 16l3 3 5-6" fill="none" stroke="#22d3b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">Siaga</div><div class="brand-sub">Disaster field-report triage</div></div>
+    </div>
+    <div id="badges"><span id="net" class="badge"></span><span id="nano" class="badge"></span></div>
+  </div>
+</div>
+<div class="notice">Prototype · not an official system · in an emergency call <b>999</b></div>
+<nav id="tabs" aria-label="Sections"></nav>
 <main id="view"></main>
+<footer>Siaga is a contest prototype and not a substitute for the authorities. All demo data is synthetic. Personal data is masked on this device before anything is sent to the cloud.</footer>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -16,9 +16,9 @@ await page.waitForFunction(() => document.querySelectorAll(".card[class*=u]").le
 const n = await page.locator(".card[class*=u]").count();
 ok(n >= 6, `offline: ${n} reports extracted and saved with no network`);
 ok(await page.locator(".card.u5").count() >= 2, "triage: critical reports flagged urgency 5");
-await page.fill("#txt", "Encik Ahmad Faizal bin Hassan dan Mak cik Zainab binti Omar terperangkap di Kampung Baru, perlu bot.");
+await page.fill("#txt", "Mr Ahmad Faizal bin Hassan and Mrs Zainab binti Omar are trapped in Kampung Baru, a boat is needed.\n\nWater is rising in Kampung Lama, 4 people need to evacuate.");
 await page.click("#add");
-await page.waitForFunction(() => document.querySelectorAll(".card[class*=u]").length >= 7, null, { timeout: 15000 });
+await page.waitForFunction(() => document.querySelectorAll(".card[class*=u]").length >= 8, null, { timeout: 15000 });
 await page.click("nav button[data-k=daftar]"); await page.click("#ld");
 await page.waitForSelector("text=Siti Aminah");
 await page.click("nav button[data-k=sitrep]");

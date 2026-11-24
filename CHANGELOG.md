@@ -1,4 +1,33 @@
 # Changelog
+## v17 (2026-11-24)
+- Everything judges see is now English: UI text, all samples (flood, landslide, quake, 51-report pack, registry CSV, PDFs), the eval set and docs. Names keep Malaysian forms ("Mr Ahmad bin Hassan"); place names are unchanged.
+- Rules: broader English keyword coverage (hazards, needs, vulnerable groups, negations such as "no one was injured", gas leaks). The original Malay eval set is kept as eval/reports_ms.json (secondary).
+- English eval set: hazard 100%, needs 95/95, no under-triage. Malay set unchanged apart from a few safe additions.
+
+## v16 (2026-11-23)
+- UI redesign: corporate look (navy header, status badges, summary cards, urgency pills with hazard icons, register table, 4-step privacy flow on the Wire view), automatic dark mode, responsive down to phone width. No logic changes; all tests pass. Screenshots in docs/screenshots/.
+
+## v15 (2026-11-23)
+- Four public-domain USGS photos added (samples/pack/images/real/) with attribution; samples/pack/reports_with_real_photos.pdf shows fictional field reports next to them. Photos illustrate disaster type only and are not from Malaysia.
+
+## v14 (2026-11-23)
+- scripts/make_real_photo_pdf.py + images/real/credits.json: builds reports_with_real_photos.pdf and ATTRIBUTION.md from public-domain USGS photos you save locally (4 candidates, licences checked on the USGS pages). No real photos are bundled.
+
+## v13 (2026-11-23)
+- samples/pack/images/real/: place for real photos with a mandatory attribution table in DATA_SOURCES.md (no photos included yet).
+
+## v12 (2026-11-23)
+- Sample pack (samples/pack): 51 synthetic reports in 5 files, 12-person registry CSV, 3 PDFs with illustrations, README describing what to look for. scripts/make_samples.py regenerates PDFs and images.
+- Shelter register: "Import CSV".
+- Fixes found by the pack: whole-word keyword matching ("bantuan" was read as elderly), negations ("tiada kecederaan" is not an injury), informal/SMS wording, more rescue/medical terms, critical-medical urgency floor.
+- Privacy: house-number addresses ("No 14, Jalan Melati 3") are masked; card tokens keep spacing; self-introduction names ("Saya Siti") are masked.
+- 25 unit tests.
+
+## v11 (2026-11-23)
+- Paste or import many reports at once (blank line between reports); "Import .txt" button.
+- samples/field_reports.txt and samples/field_reports_sample.pdf: 12 synthetic reports ready to use.
+- 21 unit tests.
+
 ## v10 (2026-11-23)
 - run.sh (start/stop/status the local dev server and open Chrome) is now separate; update_siaga.sh only updates git (no server).
 

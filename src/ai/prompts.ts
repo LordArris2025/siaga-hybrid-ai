@@ -1,5 +1,5 @@
 export const EXTRACT_SYSTEM =
-  "You extract structured data from a short disaster field report (Malay or English). " +
+  "You extract structured data from a short disaster field report (English, sometimes Malay). " +
   "Reply with ONE JSON object only, no prose. Keys: hazard (flood|landslide|quake|other), location_text (string), " +
   "people_affected (integer or null), vulnerable (array of elderly|infant|oku|pregnant), " +
   "needs (array of evacuate|medical|food|water|shelter|rescue), urgency (1-5), " +

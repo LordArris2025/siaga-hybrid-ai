@@ -1,22 +1,216 @@
 [
- {"t":"Air naik pantas di Kampung Pahi, 12 orang terperangkap di bumbung, ada bayi dan seorang warga emas. Perlu bot segera.","hazard":"flood","people":12,"vuln":["infant","elderly"],"needs":["rescue"],"urg":5},
- {"t":"Jalan ke Taman Seri Murni sudah tenggelam, lebih kurang 30 orang perlu pindah, ada 2 orang OKU kerusi roda.","hazard":"flood","people":30,"vuln":["oku"],"needs":["evacuate"],"urg":4},
- {"t":"Kg Tok Bali, rumah roboh, 5 keluarga tiada tempat tinggal, mereka lapar dan perlukan air minum.","hazard":"flood","people":5,"vuln":[],"needs":["shelter","food","water"],"urg":3},
- {"t":"Puan mengandung 8 bulan di Kampung Pahi, perlu dihantar ke klinik, air sudah paras lutut.","hazard":"flood","people":null,"vuln":["pregnant"],"needs":["medical"],"urg":4},
- {"t":"Pesakit dialisis di Taman Seri Murni perlukan pengangkutan ke hospital esok pagi, banjir menutup jalan.","hazard":"flood","people":null,"vuln":[],"needs":["medical"],"urg":3},
- {"t":"Air surut perlahan di Jalan Kuala, tiada kecederaan, hanya perlukan bantuan membersihkan lumpur selepas banjir.","hazard":"flood","people":null,"vuln":[],"needs":[],"urg":1},
- {"t":"Tanah runtuh di Jalan Gunung Raya, 3 buah kereta tertimbus, perlu penyelamat segera.","hazard":"landslide","people":null,"vuln":[],"needs":["rescue"],"urg":4},
- {"t":"Kg Bukit Tinggi, tanah jerlus berhampiran 8 buah rumah, 20 orang perlu pindah malam ini, ada warga emas.","hazard":"landslide","people":20,"vuln":["elderly"],"needs":["evacuate"],"urg":4},
- {"t":"Jalan ke ladang tersekat akibat tanah runtuh kecil, tiada orang cedera.","hazard":"landslide","people":null,"vuln":[],"needs":[],"urg":1},
- {"t":"Gegaran kuat dirasai di Taman Bunga, 15 orang di bangunan retak, seorang cedera di kepala dan pengsan.","hazard":"quake","people":15,"vuln":[],"needs":["medical"],"urg":3},
- {"t":"Bumi bergegar sekejap di Kg Baru, tiada kerosakan, penduduk hanya cemas.","hazard":"quake","people":null,"vuln":[],"needs":[],"urg":1},
- {"t":"Sekolah di Jalan Damai retak dinding, 40 pelajar perlu dipindahkan selepas gempa, tiada kecederaan.","hazard":"quake","people":40,"vuln":[],"needs":["evacuate"],"urg":4},
- {"t":"Flood at Taman Sri Muda, 6 people stuck on second floor, one baby, water rising. Need a boat.","hazard":"flood","people":6,"vuln":["infant"],"needs":["rescue"],"urg":5},
- {"t":"Landslide blocked the road near Kampung Baru, two elderly residents need medical help, ambulance cannot pass.","hazard":"landslide","people":2,"vuln":["elderly"],"needs":["medical"],"urg":5},
- {"t":"Earthquake tremor felt in the office, no injuries, staff evacuated to the car park.","hazard":"quake","people":null,"vuln":[],"needs":["evacuate"],"urg":2},
- {"t":"Tiada makanan dan air bersih di PPS Dewan Orang Ramai, 80 orang termasuk kanak-kanak, banjir belum surut.","hazard":"flood","people":80,"vuln":[],"needs":["food","water"],"urg":4},
- {"t":"Rumah nenek saya di Kg Sungai dah dimasuki air sampai paras pinggang, dia tak boleh berjalan, tolong!","hazard":"flood","people":1,"vuln":["elderly"],"needs":["rescue"],"urg":5},
- {"t":"Bukit di belakang rumah mula mendap, kami 4 orang sekeluarga takut, belum ada arahan pindah.","hazard":"landslide","people":4,"vuln":[],"needs":["evacuate"],"urg":3},
- {"t":"Paras sungai naik, kawasan rendah di Kuala Krai mungkin dinaiki air, 200 penduduk perlu dimaklumkan.","hazard":"flood","people":200,"vuln":[],"needs":["evacuate"],"urg":3},
- {"t":"Bangunan 3 tingkat condong selepas gegaran, 10 orang masih di dalam, seorang wanita hamil.","hazard":"quake","people":10,"vuln":["pregnant"],"needs":["rescue"],"urg":5}
+ {
+  "t": "Water is rising fast in Kampung Pahi, 12 people are trapped on the roof of a house, including a baby and an elderly woman. A boat is needed urgently.",
+  "hazard": "flood",
+  "people": 12,
+  "vuln": [
+   "infant",
+   "elderly"
+  ],
+  "needs": [
+   "rescue"
+  ],
+  "urg": 5
+ },
+ {
+  "t": "The road to Taman Seri Murni is already under water, about 30 people need to be evacuated, 2 of them are in wheelchairs.",
+  "hazard": "flood",
+  "people": 30,
+  "vuln": [
+   "oku"
+  ],
+  "needs": [
+   "evacuate"
+  ],
+  "urg": 4
+ },
+ {
+  "t": "Kg Tok Bali: houses were damaged by the flood, 5 families have nowhere to live. They are hungry and need drinking water.",
+  "hazard": "flood",
+  "people": 5,
+  "vuln": [],
+  "needs": [
+   "shelter",
+   "food",
+   "water"
+  ],
+  "urg": 3
+ },
+ {
+  "t": "A woman who is 8 months pregnant in Kampung Pahi must be taken to a clinic, the water is knee-deep.",
+  "hazard": "flood",
+  "people": null,
+  "vuln": [
+   "pregnant"
+  ],
+  "needs": [
+   "medical"
+  ],
+  "urg": 4
+ },
+ {
+  "t": "A dialysis patient in Taman Seri Murni needs transport to hospital tomorrow morning, the flood has closed the road.",
+  "hazard": "flood",
+  "people": null,
+  "vuln": [],
+  "needs": [
+   "medical"
+  ],
+  "urg": 3
+ },
+ {
+  "t": "The water is slowly receding on Jalan Kuala, no injuries, they only need help cleaning mud after the flood.",
+  "hazard": "flood",
+  "people": null,
+  "vuln": [],
+  "needs": [],
+  "urg": 1
+ },
+ {
+  "t": "Landslide on Jalan Gunung Raya, 3 cars buried, rescuers needed urgently.",
+  "hazard": "landslide",
+  "people": null,
+  "vuln": [],
+  "needs": [
+   "rescue"
+  ],
+  "urg": 4
+ },
+ {
+  "t": "Kg Bukit Tinggi: the ground has collapsed near 8 houses in a landslide, 20 people need to evacuate tonight, including an elderly resident.",
+  "hazard": "landslide",
+  "people": 20,
+  "vuln": [
+   "elderly"
+  ],
+  "needs": [
+   "evacuate"
+  ],
+  "urg": 4
+ },
+ {
+  "t": "The road to the farm is blocked by a small landslide, no one was injured.",
+  "hazard": "landslide",
+  "people": null,
+  "vuln": [],
+  "needs": [],
+  "urg": 1
+ },
+ {
+  "t": "A strong tremor was felt in Taman Bunga, 15 people are in a cracked building, one person has a head injury and has fainted.",
+  "hazard": "quake",
+  "people": 15,
+  "vuln": [],
+  "needs": [
+   "medical"
+  ],
+  "urg": 3
+ },
+ {
+  "t": "A brief earthquake tremor in Kg Baru, no damage, residents were only frightened.",
+  "hazard": "quake",
+  "people": null,
+  "vuln": [],
+  "needs": [],
+  "urg": 1
+ },
+ {
+  "t": "A school on Jalan Damai has cracked walls, 40 students must be evacuated after the earthquake, no injuries.",
+  "hazard": "quake",
+  "people": 40,
+  "vuln": [],
+  "needs": [
+   "evacuate"
+  ],
+  "urg": 4
+ },
+ {
+  "t": "Flood at Taman Sri Muda, 6 people stuck on the second floor, one baby, water rising fast. Need a boat.",
+  "hazard": "flood",
+  "people": 6,
+  "vuln": [
+   "infant"
+  ],
+  "needs": [
+   "rescue"
+  ],
+  "urg": 5
+ },
+ {
+  "t": "A landslide blocked the road near Kampung Baru, two elderly residents need medical help, the ambulance cannot pass.",
+  "hazard": "landslide",
+  "people": 2,
+  "vuln": [
+   "elderly"
+  ],
+  "needs": [
+   "medical"
+  ],
+  "urg": 5
+ },
+ {
+  "t": "Earthquake tremor felt in the office, no injuries, staff evacuated to the car park.",
+  "hazard": "quake",
+  "people": null,
+  "vuln": [],
+  "needs": [
+   "evacuate"
+  ],
+  "urg": 2
+ },
+ {
+  "t": "No food or clean water at the relief centre in Dewan Orang Ramai, 80 people including children, the flood has not receded.",
+  "hazard": "flood",
+  "people": 80,
+  "vuln": [],
+  "needs": [
+   "food",
+   "water"
+  ],
+  "urg": 4
+ },
+ {
+  "t": "My grandmother's house in Kg Sungai is flooded up to waist level, she cannot walk, please help!",
+  "hazard": "flood",
+  "people": 1,
+  "vuln": [
+   "elderly"
+  ],
+  "needs": [
+   "rescue"
+  ],
+  "urg": 5
+ },
+ {
+  "t": "The hill behind our house is starting to sink, 4 people in our family are scared, no evacuation order yet.",
+  "hazard": "landslide",
+  "people": 4,
+  "vuln": [],
+  "needs": [
+   "evacuate"
+  ],
+  "urg": 3
+ },
+ {
+  "t": "The river level is rising, low-lying areas in Kuala Krai may flood, 200 residents need to be warned.",
+  "hazard": "flood",
+  "people": 200,
+  "vuln": [],
+  "needs": [
+   "evacuate"
+  ],
+  "urg": 3
+ },
+ {
+  "t": "A 3-storey building is leaning after the earthquake, 10 people are still inside, one is a pregnant woman.",
+  "hazard": "quake",
+  "people": 10,
+  "vuln": [
+   "pregnant"
+  ],
+  "needs": [
+   "rescue"
+  ],
+  "urg": 5
+ }
 ]

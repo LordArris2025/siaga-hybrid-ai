@@ -1,6 +1,9 @@
 // Reproducible eval of the deterministic rule extractor (offline baseline and safety floor).
-// Run: npx vite-node eval/run.ts   (Nano accuracy is measured separately in a browser; see eval/RESULTS.md)
-import data from "./reports.json";
+// Run: npx vite-node eval/run.ts   (add "ms" for the secondary Malay set)
+//   (Nano accuracy is measured separately in a browser; see eval/RESULTS.md)
+import { readFileSync } from "node:fs";
+const ms = process.argv.includes("ms");
+const data: { t: string; hazard: string; people: number | null; vuln: string[]; needs: string[]; urg: number }[] = JSON.parse(readFileSync(new URL(ms ? "./reports_ms.json" : "./reports.json", import.meta.url), "utf8"));
 import { ruleExtract } from "../src/triage/rules";
 
 let hz = 0, ppl = 0, pplN = 0, u0 = 0, u1 = 0, uLow = 0;
