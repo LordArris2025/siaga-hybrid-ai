@@ -3,7 +3,7 @@
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v29 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v30 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
 ![Siaga priority board](docs/screenshots/01_reports.png)
 ![Wire view](docs/screenshots/02_wire_view.png)
@@ -14,7 +14,7 @@ New here? Read [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): a flood example fol
 Floods, landslides and earthquakes cut connectivity at the moment coordinators most need to triage messy field reports. The same reports contain sensitive personal data about victims (names, national ID numbers, medical conditions). A cloud-only tool fails offline and leaks data; an offline-only tool cannot synthesise many reports into a long situation report.
 
 ## What Siaga does
-1. **Structures field reports on-device.** Free-text reports (English; Malay keywords are also understood by the rules) become a validated JSON record (hazard, location, people affected, vulnerable people, needs, urgency, verbatim evidence quote) with Gemini Nano via Firebase AI Logic. Works with no network.
+1. **Structures field reports on-device.** Free-text reports typed, pasted or imported from PDF, Word or text files (English; Malay keywords are also understood by the rules) become a validated JSON record (hazard, location, people affected, vulnerable people, needs, urgency, verbatim evidence quote) with Gemini Nano via Firebase AI Logic. Works with no network.
 2. **Triages with a safety floor.** Deterministic rules set a minimum urgency; the model can raise urgency but never lower it below the floor.
 3. **Protects victim data.** Validators find national ID, phone, card and e-mail values, shelter-register names and titled/patronymic names in free text are masked (plus an on-device name pass), and everything is replaced by tokens (`[NRIC_1]`). The token map lives in RAM only.
 4. **Shows what leaves the device.** The Wire view displays the exact sanitised payload, `leakCheck` blocks the send if any PII remains, and the user must approve.

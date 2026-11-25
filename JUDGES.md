@@ -19,6 +19,7 @@ Gemini Nano ran on desktop Chrome 158 (Apple Silicon) through Firebase AI Logic:
 4. **Status → Disconnect** (or DevTools Network → Offline). Add another report: it still works.
 5. **Shelter register → Load sample register**, then **Sitrep & Wire**: the payload contains tokens such as `[NRIC_1]`, no names or ID numbers, and `leakCheck` shows PASS.
 6. Reconnect, approve, and generate the cloud situation report (needs the live Firebase project).
+7. **Use your own data:** paste text into **Reports**, or press **Import file** and choose a PDF, Word (.docx) or text file. The file is read on your device (never uploaded) and you can edit the text before pressing **Analyse & save**. A scanned, image-only PDF has no text; paste it instead. Separate reports with a blank line (paragraphs in a PDF or Word file become separate reports).
 
 ## Stage 1 requirements and evidence
 See [COMPLIANCE.md](COMPLIANCE.md) for the full table with status (Done / Pending). Highlights: Firebase AI Logic is imported and called in `src/ai/client.ts`; the repository is public with a visible Apache-2.0 license; no secrets are committed (`.env.example` only); all data is synthetic; pre-existing work is disclosed in [PRIOR_WORK.md](PRIOR_WORK.md).

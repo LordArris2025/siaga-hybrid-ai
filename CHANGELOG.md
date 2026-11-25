@@ -1,4 +1,8 @@
 # Changelog
+## v30 (2026-11-25)
+- Import PDF and Word (.docx) as well as .txt/.md/.csv for field reports. Files are read on the device with bundled, lazy-loaded readers (pdf.js, Mammoth); nothing is uploaded and it works offline (readers are pre-loaded after start). Limits: 8 MB, 40 PDF pages, 30,000 characters; scanned PDFs give a clear message.
+- UI text and docs state the accepted inputs (paste, PDF, Word, text). e2e covers .docx, .pdf and an empty PDF offline. Hosting serves .mjs as JavaScript.
+
 ## v29 (2026-11-25)
 - Live deploy verified at https://siaga-hybrid-ai.web.app (Nano, Wire view, cloud sitrep with App Check, no debug token). Web API key restricted to the hosting domains. JUDGES and COMPLIANCE updated. No app code changed.
 

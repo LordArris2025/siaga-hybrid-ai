@@ -10,6 +10,7 @@ let fail = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); i
 const b = await chromium.launch(); const ctx = await b.newContext(); const page = await ctx.newPage();
 const external = []; page.on("request", (r) => { if (!r.url().startsWith("http://localhost")) external.push(r.url()); });
 await page.goto("http://localhost:4173/");
+await page.evaluate(() => window.__siagaWarm); // document readers pre-loaded while still online
 await ctx.setOffline(true);
 await page.click("#s1");
 await page.waitForFunction(() => document.querySelectorAll(".card[class*=u]").length >= 6, null, { timeout: 15000 });
@@ -27,5 +28,18 @@ ok(PII.every((p) => !wire.includes(p)), "canary: 0 PII values in Wire payload (r
 ok(/\[NRIC_\d+\]/.test(wire) && /\[NAME_\d+\]/.test(wire), "payload uses tokens");
 ok(wire.includes("Kg Tok Bali"), "place name with a title word is kept");
 ok(await page.locator("text=PASS").count() === 1, "leakCheck passes");
+// Import: PDF and Word are read on the device (offline), paragraphs become separate reports, scanned PDF gives a clear message
+await page.click("nav button[data-k=laporan]");
+await page.setInputFiles("#file", "tests/fixtures/import-sample.docx");
+await page.waitForFunction(() => document.getElementById("txt").value.includes("dialysis"), null, { timeout: 15000 });
+let v = await page.inputValue("#txt");
+ok(v.includes("\n\n") && v.includes("Kampung Baru"), "import .docx: text read offline, paragraphs separated by a blank line");
+await page.setInputFiles("#file", "tests/fixtures/import-sample.pdf");
+await page.waitForFunction(() => document.getElementById("txt").value.includes("dialysis") && document.getElementById("txt").value !== "", null, { timeout: 20000 });
+v = await page.inputValue("#txt");
+ok(v.split("\n\n").length === 2 && v.includes("Kampung Baru") && v.includes("900101-14-5678"), "import .pdf: text read offline, 2 paragraphs (PII still present locally, masked later)");
+await page.setInputFiles("#file", "tests/fixtures/import-empty.pdf");
+await page.waitForFunction(() => document.getElementById("msg").textContent.includes("No selectable text"), null, { timeout: 15000 }).catch(() => {});
+ok((await page.textContent("#msg")).includes("No selectable text"), "import scanned/empty .pdf offline: clear message, no crash")
 ok(external.length === 0, `0 outbound requests (${external.length})`);
 await b.close(); srv.kill(); process.exit(fail ? 1 : 0);

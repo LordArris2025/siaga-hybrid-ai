@@ -1,6 +1,7 @@
 import { all, clear, put, uid } from "./storage";
 import { splitReports } from "./splitReports";
 import { parseCsv } from "./csv";
+import { extractText, warmUp, ACCEPT } from "./docImport";
 import { extractReport, buildPayload, sitrep, initOnDevice, firebaseConfigured, type Route } from "./ai/client";
 import type { FieldReport } from "./triage/schema";
 import { Vault } from "./privacy/vault";
@@ -126,11 +127,11 @@ async function renderLaporan() {
     <div class="stat"><div class="n">${ppl}</div><div class="l">People affected (stated)</div></div>
   </div>
   <section class="panel"><h2>New field report</h2>
-    <div class="mut">Free text, English recommended. Separate several reports with a blank line.</div>
+    <div class="mut">Paste text, or import a PDF, Word (.docx) or text file (read on this device, never uploaded). English recommended. Separate several reports with a blank line.</div>
     <textarea id="txt" placeholder="e.g. Water rising fast in Kampung Pahi, 12 people trapped on a roof, one baby. Boat needed urgently."></textarea>
     <div class="btnrow">
       <button class="act" id="add" ${job ? "disabled" : ""}>Analyse &amp; save</button>
-      <button class="sec" id="imp" ${job ? "disabled" : ""}>Import .txt</button><input id="file" type="file" accept=".txt,.md,.csv" hidden />
+      <button class="sec" id="imp" ${job ? "disabled" : ""}>Import file (PDF, Word, .txt)</button><input id="file" type="file" accept="${ACCEPT}" hidden />
       <span class="sep"></span>
       <button class="sec" id="s1" ${job ? "disabled" : ""}>Flood sample</button><button class="sec" id="s2" ${job ? "disabled" : ""}>Landslide sample</button><button class="sec" id="s3" ${job ? "disabled" : ""}>Quake sample</button>
       <span class="sep"></span>
@@ -149,7 +150,12 @@ async function renderLaporan() {
   document.getElementById("add")!.onclick = () => runBatch(splitReports((document.getElementById("txt") as HTMLTextAreaElement).value)); // several reports: separate with a blank line
   const fileEl = document.getElementById("file") as HTMLInputElement;
   document.getElementById("imp")!.onclick = () => fileEl.click();
-  fileEl.onchange = async () => { const f = fileEl.files?.[0]; if (f) { (document.getElementById("txt") as HTMLTextAreaElement).value = await f.text(); msg.textContent = `Loaded ${f.name}. Press "Analyse & save".`; } };
+  fileEl.onchange = async () => {
+    const f = fileEl.files?.[0]; fileEl.value = ""; if (!f) return;
+    msg.textContent = `Reading ${f.name} on this device...`;
+    try { (document.getElementById("txt") as HTMLTextAreaElement).value = await extractText(f); msg.textContent = `Loaded ${f.name}. Check the text, then press "Analyse & save".`; }
+    catch (e) { msg.textContent = (e as Error).message; }
+  };
   const load = (arr: string[]) => () => runBatch(arr);
   document.getElementById("s1")!.onclick = load(flood.reports);
   document.getElementById("s2")!.onclick = load(landslide.reports);
@@ -248,3 +254,6 @@ function renderStatus() {
 
 function render() { ({ laporan: renderLaporan, daftar: renderDaftar, sitrep: renderSitrep, status: renderStatus } as Record<string, () => void>)[tab](); }
 badges(); nav(); render();
+
+// Warm the document readers shortly after start (same-origin files only), so PDF/Word import also works offline.
+(window as unknown as { __siagaWarm?: Promise<void> }).__siagaWarm = new Promise((res) => setTimeout(() => (navigator.onLine ? warmUp() : Promise.resolve()).then(res), 800));

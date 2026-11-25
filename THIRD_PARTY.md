@@ -2,6 +2,8 @@
 | Component | Use | License |
 |---|---|---|
 | Firebase JS SDK (`firebase`) | Firebase AI Logic, App Check | Apache-2.0 |
+| pdf.js (`pdfjs-dist`) | reads text from PDFs on the device (lazy-loaded, bundled, no network) | Apache-2.0 |
+| Mammoth (`mammoth`) and its dependencies (jszip used under MIT, lop, underscore, xmlbuilder, argparse, base64-js, dingbat-to-unicode) | reads text from Word .docx on the device | BSD-2-Clause / MIT |
 | Vite | build/dev server | MIT |
 | Vitest | unit tests | MIT |
 | TypeScript | type checking | Apache-2.0 |

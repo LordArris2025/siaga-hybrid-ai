@@ -3,7 +3,7 @@
 ## Screens
 | Screen | What you do |
 |---|---|
-| **Reports** | Type, paste or import (.txt) one or many reports (separate reports with a blank line), or load a sample. `samples/pack/` holds a full synthetic test pack (see its README); `samples/field_reports.txt` has 5 quick ones. |
+| **Reports** | Type, paste or import (PDF, Word .docx, .txt, .md, .csv) one or many reports. Files are read on your device and never uploaded; a scanned (image-only) PDF has no text and cannot be read, so paste the text instead. Separate reports with a blank line (paragraphs in a PDF or Word file become separate reports) (separate reports with a blank line), or load a sample. `samples/pack/` holds a full synthetic test pack (see its README); `samples/field_reports.txt` has 5 quick ones. |
 | **Shelter register** | Add or load fictional evacuees (or import CSV). Names are kept on this device and used to mask names everywhere. |
 | **Sitrep & Wire** | Review the exact sanitised payload, see the `leakCheck` result, approve, and generate the cloud situation report (needs a connection and Firebase config). |
 | **Status** | Start Gemini Nano (a click is required the first time) and simulate a network outage for demos. |
