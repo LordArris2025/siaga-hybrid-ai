@@ -1,4 +1,7 @@
 # Changelog
+## v28 (2026-11-25)
+- Firebase Hosting config added (`firebase.json`, `.firebaserc`, SPA rewrite, asset caching, basic security headers) and `npm run deploy`. No app code changed.
+
 ## v27 (2026-11-25)
 - Visible progress everywhere: per-report step checklist, cloud sitrep step checklist with elapsed time and readable errors, Start Nano download progress.
 - Situation report rendered as formatted text (escape-first markdown) with a Copy button.

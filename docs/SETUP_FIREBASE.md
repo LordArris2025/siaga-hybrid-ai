@@ -44,13 +44,13 @@ Firebase enforces App Check for AI Logic. Without it, cloud calls fail.
 3. Switch off the network (Status → Disconnect): reports still work, the sitrep button waits for a connection.
 
 ## 6. Hosting (for the judges' live link)
+`firebase.json` and `.firebaserc` are already in the repo, so no `firebase init` is needed.
 ```bash
 npm install -g firebase-tools
 firebase login
-firebase init hosting     # public directory: dist, single-page app: yes
-npm run build && firebase deploy --only hosting
+npm run deploy            # = npm run build && firebase deploy --only hosting
 ```
-Add the `<project>.web.app` domain to the reCAPTCHA key. The link must stay live until 17 Dec 2026.
+The live URL is `https://<project>.web.app`. Make sure that domain is allowed on the reCAPTCHA key. The link must stay live until 17 Dec 2026. Vite bakes the `VITE_*` values from `.env.local` into the build; they are public web config, not secrets.
 
 ## Troubleshooting
 | Symptom | Cause / fix |
