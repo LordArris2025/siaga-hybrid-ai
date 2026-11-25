@@ -3,6 +3,7 @@
 ## Screens
 | Screen | What you do |
 |---|---|
+| **Header button** | **Start on-device AI** sits next to the Siaga name on every tab. Chrome needs one click to start Gemini Nano (and to download it the first time). If the model is already on your computer, Siaga tries to start it by itself when the page opens. |
 | **Reports** | Type, paste or import (PDF, Word .docx, .txt, .md, .csv) one or many reports. Files are read on your device and never uploaded; a scanned (image-only) PDF has no text and cannot be read, so paste the text instead. Separate reports with a blank line (paragraphs in a PDF or Word file become separate reports) (separate reports with a blank line), or load a sample. `samples/pack/` holds a full synthetic test pack (see its README); `samples/field_reports.txt` has 5 quick ones. |
 | **Shelter register** | Add or load fictional evacuees (or import CSV). Names are kept on this device and used to mask names everywhere. |
 | **Sitrep & Wire** | Review the exact sanitised payload, see the `leakCheck` result, approve, and generate the cloud situation report (needs a connection and Firebase config). |

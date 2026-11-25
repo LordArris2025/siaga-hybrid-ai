@@ -16,18 +16,43 @@ const vault = new Vault(); // RAM only
 let tab = "laporan";
 let simOffline = false;
 let nanoState: "idle" | "ready" | "failed" = "idle";
+let nanoBusy = false, nanoPct = -1, nanoNote = "";
 let lastSitrep = "";
 const view = document.getElementById("view")!;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const online = () => navigator.onLine && !simOffline;
 
 function badges() {
-  const n = document.getElementById("net")!, a = document.getElementById("nano")!;
+  const n = document.getElementById("net")!, nb = document.getElementById("nanoBtn") as HTMLButtonElement;
   n.textContent = online() ? "Online" : "Offline · everything on-device";
   n.className = "badge " + (online() ? "b-ok" : "b-warn");
-  a.textContent = nanoState === "ready" ? "On-device AI ready" : nanoState === "failed" ? "On-device AI unavailable · limited mode" : "On-device AI not started";
-  a.className = "badge " + (nanoState === "ready" ? "b-ok" : nanoState === "failed" ? "b-bad" : "b-warn");
+  if (nanoState === "ready") { nb.textContent = "✓ On-device AI ready"; nb.className = "nanobtn ready"; nb.disabled = true; }
+  else if (nanoBusy) { nb.textContent = nanoPct >= 0 ? `Starting on-device AI… ${nanoPct}%` : "Starting on-device AI…"; nb.className = "nanobtn busy"; nb.disabled = true; }
+  else if (nanoState === "failed") { nb.textContent = "On-device AI unavailable · limited mode. Retry"; nb.className = "nanobtn bad"; nb.disabled = false; }
+  else { nb.textContent = "▶ Start on-device AI (Gemini Nano)"; nb.className = "nanobtn"; nb.disabled = false; }
+  nb.title = "Gemini Nano runs reports on this device. Chrome needs one click to start it.";
+  const p = document.getElementById("np");
+  if (p) p.innerHTML = nanoBusy ? ` <span class="spin sm" aria-hidden="true"></span> ${nanoPct >= 0 ? `Downloading the on-device model: ${nanoPct}%` : "Starting Gemini Nano… the first time Chrome may download the model (this can take several minutes)."}` : esc(nanoNote);
+  const sb = document.getElementById("nn") as HTMLButtonElement | null; if (sb) sb.disabled = nanoBusy || nanoState === "ready";
 }
+/** Start Gemini Nano. auto=true is the silent attempt at page load: Chrome only allows it when the model is already downloaded, and any refusal is ignored (the button stays). */
+async function startNano(auto = false) {
+  if (nanoBusy || nanoState === "ready") return;
+  nanoBusy = true; nanoPct = -1; nanoNote = ""; badges();
+  try { await initOnDevice((x) => { nanoPct = Math.round(x * 100); badges(); }); nanoState = "ready"; nanoNote = " ✓ ready: Gemini Nano is running on this device"; }
+  catch (e) {
+    if (auto) { nanoState = "idle"; nanoNote = ""; }
+    else {
+      nanoState = "failed";
+      const m = (e as Error).message;
+      nanoNote = !firebaseConfigured() || /no-api-key|apiKey/i.test(m)
+        ? " Firebase config is missing. Create .env.local with your Firebase web config (see docs/SETUP_FIREBASE.md), then restart ./run.sh."
+        : " failed: " + m;
+    }
+  }
+  nanoBusy = false; nanoPct = -1; badges();
+}
+document.getElementById("nanoBtn")!.onclick = () => { void startNano(false); };
 window.addEventListener("online", () => { badges(); render(); });
 window.addEventListener("offline", () => { badges(); render(); });
 
@@ -234,26 +259,14 @@ function renderStatus() {
     <button class="act" id="so">${simOffline ? "Reconnect" : "Disconnect"}</button></section>
   <section class="panel"><h2>Cloud</h2>
     <div class="mut">Firebase: ${firebaseConfigured() ? "configured" : "not configured (rules mode only)"}.</div></section>`;
-  document.getElementById("nn")!.onclick = async () => {
-    const p = document.getElementById("np")!;
-    const nb = document.getElementById("nn") as HTMLButtonElement; nb.disabled = true;
-    p.innerHTML = ` <span class="spin sm" aria-hidden="true"></span> Starting Gemini Nano… the first time Chrome may download the model (this can take several minutes).`;
-    try { await initOnDevice((x) => (p.innerHTML = ` <span class="spin sm" aria-hidden="true"></span> Downloading the on-device model: ${Math.round(x * 100)}%`)); nanoState = "ready"; p.textContent = " ✓ ready: Gemini Nano is running on this device"; }
-    catch (e) {
-      nanoState = "failed";
-      const m = (e as Error).message;
-      p.textContent = !firebaseConfigured() || /no-api-key|apiKey/i.test(m)
-        ? " Firebase config is missing. Create .env.local with your Firebase web config (see docs/SETUP_FIREBASE.md), then restart ./run.sh."
-        : " failed: " + m;
-    }
-    nb.disabled = false;
-    badges();
-  };
+  document.getElementById("nn")!.onclick = () => { void startNano(false); };
+  badges();
   document.getElementById("so")!.onclick = () => { simOffline = !simOffline; badges(); renderStatus(); };
 }
 
 function render() { ({ laporan: renderLaporan, daftar: renderDaftar, sitrep: renderSitrep, status: renderStatus } as Record<string, () => void>)[tab](); }
 badges(); nav(); render();
+if (firebaseConfigured()) void startNano(true); // silent attempt: works without a click only when the model is already on this device
 
 // Warm the document readers shortly after start (same-origin files only), so PDF/Word import also works offline.
 (window as unknown as { __siagaWarm?: Promise<void> }).__siagaWarm = new Promise((res) => setTimeout(() => (navigator.onLine ? warmUp() : Promise.resolve()).then(res), 800));

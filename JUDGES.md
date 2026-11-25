@@ -9,12 +9,14 @@
 
 Start with [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): the whole pipeline explained with a flood example.
 
+**The name:** *siaga* is Malay for "on alert, ready to act". As an acronym: **S**tructure (free-text report to a validated record, on-device) · **I**dentify urgency (rules floor + Nano) · **A**nonymise (PII to tokens on-device) · **G**enerate (cloud situation report from sanitised text) · **A**ct (priority board and step checklists).
+
 ## Measured on a real machine
 Gemini Nano ran on desktop Chrome 158 (Apple Silicon) through Firebase AI Logic: all 6 sample flood reports were processed on-device, 7 to 24 s each. Details, including over-flagging we observed and how Siaga bounds it, are in [eval/RESULTS.md](eval/RESULTS.md).
 
 ## 2-minute way to try it
 1. Open the live link in **desktop Chrome**. Without Gemini Nano the app still works in a clearly labelled local-rules mode.
-2. **Status → Start Nano** (needs a click; the first run may download the model).
+2. **Start on-device AI** (button in the header; needs a click; the first run may download the model).
 3. **Reports → Load flood sample.** Each card shows urgency, needs and the route used ("on-device (Nano)" or "rules (limited mode)").
 4. **Status → Disconnect** (or DevTools Network → Offline). Add another report: it still works.
 5. **Shelter register → Load sample register**, then **Sitrep & Wire**: the payload contains tokens such as `[NRIC_1]`, no names or ID numbers, and `leakCheck` shows PASS.

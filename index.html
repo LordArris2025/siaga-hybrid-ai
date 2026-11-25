@@ -5,17 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Siaga: offline-first disaster field-report triage with on-device privacy protection." />
 <title>Siaga · Disaster Field-Report Triage</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2540'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V9z' fill='none' stroke='%2322d3b0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 16l3 3 5-6' fill='none' stroke='%2322d3b0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
 <div class="topbar">
   <div class="topbar-in">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12385f"/><path d="M16 6l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V9z" fill="none" stroke="#22d3b0" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 16l3 3 5-6" fill="none" stroke="#22d3b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><div class="brand-name">Siaga</div><div class="brand-sub">Disaster field-report triage</div></div>
-    </div>
-    <div id="badges"><span id="net" class="badge"></span><span id="nano" class="badge"></span></div>
+    <div class="left"><div class="brand">
+      <img class="logo" src="/logo.svg" alt="Siaga mascot" width="80" height="95" />
+      <div><div class="brand-name">Siaga</div>
+        <div class="brand-sub">Disaster field-report triage</div>
+        <div class="brand-acr" title="Siaga is Malay for on alert and ready"><b>S</b>tructure · <b>I</b>dentify · <b>A</b>nonymise · <b>G</b>enerate · <b>A</b>ct</div>
+        <div class="brand-mean"><i>siaga</i> (Malay): on alert, ready to act</div></div>
+    </div><button id="nanoBtn" class="nanobtn" type="button"></button></div>
+    <div id="badges"><span id="net" class="badge"></span></div>
   </div>
 </div>
 <div class="notice">Prototype · not an official system · in an emergency call <b>999</b></div>

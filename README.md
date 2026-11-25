@@ -1,9 +1,13 @@
 # Siaga
 
+<img src="public/logo.svg" alt="Siaga mascot: a friendly shield with an alert light" width="140" />
+
+**Siaga** is Malay for *on alert, ready to act*. It also stands for the five steps of the app: **S**tructure, **I**dentify urgency, **A**nonymise, **G**enerate the situation report, **A**ct.
+
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v30 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v32 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
 ![Siaga priority board](docs/screenshots/01_reports.png)
 ![Wire view](docs/screenshots/02_wire_view.png)
@@ -42,7 +46,7 @@ npm test                       # unit tests (vitest)
 npm run build && node tests/e2e.mjs        # end-to-end (needs Playwright + Chromium installed separately)
 npx vite-node eval/run.ts      # evaluation of the rule extractor
 ```
-Click **Status → Start Nano** once (a user gesture is required to download the model), then **Reports → load flood sample**.
+Click **Start on-device AI** in the header once (a user gesture is required to download the model), then **Reports → load flood sample**.
 
 ## Tech and requirements
 Vite + TypeScript, Firebase JS SDK (`firebase/ai`), IndexedDB. Gemini Nano in Chrome needs desktop Chrome with the Prompt API available, about 22 GB free disk and a supported GPU/CPU; it is not available in mobile Chrome. The cloud model is `gemini-3.5-flash-lite`.

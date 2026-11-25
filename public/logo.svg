@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 96 114" role="img" aria-label="Siaga mascot: a friendly shield with an alert light">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22a7e0"/></linearGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+  </defs>
+  <!-- alert light -->
+  <g stroke="#fbbf24" stroke-width="4" stroke-linecap="round"><path d="M60 3v7"/><path d="M40 9l4 6"/><path d="M80 9l-4 6"/></g>
+  <path d="M47 24a13 13 0 0 1 26 0z" fill="url(#lg)" stroke="#0b2540" stroke-width="4" stroke-linejoin="round"/>
+  <!-- shield body -->
+  <path d="M60 22c12 7 24 9 38 9v33c0 24-17 38-38 47C39 102 22 88 22 64V31c14 0 26-2 38-9z" fill="url(#sg)" stroke="#0b2540" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M34 40c8-1 16-3 23-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <!-- face -->
+  <circle cx="46" cy="62" r="9" fill="#fff"/><circle cx="74" cy="62" r="9" fill="#fff"/>
+  <circle cx="47.5" cy="63" r="5" fill="#0b2540"/><circle cx="75.5" cy="63" r="5" fill="#0b2540"/>
+  <circle cx="49.5" cy="60.5" r="1.8" fill="#fff"/><circle cx="77.5" cy="60.5" r="1.8" fill="#fff"/>
+  <ellipse cx="37" cy="77" rx="6" ry="4" fill="#fb7185" opacity=".6"/><ellipse cx="83" cy="77" rx="6" ry="4" fill="#fb7185" opacity=".6"/>
+  <path d="M50 78q10 9 20 0" fill="none" stroke="#0b2540" stroke-width="4" stroke-linecap="round"/>
+</svg>

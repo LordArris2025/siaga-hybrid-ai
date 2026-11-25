@@ -10,7 +10,7 @@ Siaga uses two kinds of Gemini. Both are free for this project.
 ## 1. Chrome on-device model (Gemini Nano)
 1. Use desktop Chrome 139 or newer (`chrome://settings/help`). About 22 GB free disk is needed.
 2. Try step 3 first. Recent Chrome (we tested 158 on Apple Silicon) did not need any flag. Only if Siaga says Nano is unavailable: open `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, set **Enabled** and restart Chrome.
-3. In Siaga: **Status → Start Nano**. The first click may download the model (minutes). The header badge turns green ("On-device AI ready") when it is ready. If `.env.local` is missing, Siaga says so; Firebase AI Logic needs the web config even for on-device use.
+3. In Siaga: click **Start on-device AI** in the header (or **Status → Start Nano**). The first click may download the model (minutes). The header badge turns green ("On-device AI ready") when it is ready. If `.env.local` is missing, Siaga says so; Firebase AI Logic needs the web config even for on-device use.
 4. Optional check in DevTools console: `await LanguageModel.availability()` should return `available` or `downloadable`.
 
 ## 2. Firebase project

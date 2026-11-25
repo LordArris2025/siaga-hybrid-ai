@@ -1,4 +1,11 @@
 # Changelog
+## v32 (2026-11-25)
+- New original mascot logo (friendly shield with an alert light), larger in the header and used as the favicon. The header explains the name (*siaga*, Malay: on alert, ready to act) and the acronym S-I-A-G-A (Structure, Identify, Anonymise, Generate, Act). README and JUDGES carry the same text. No logic changed.
+
+## v31 (2026-11-25)
+- Start button for Gemini Nano now lives in the header, next to the Siaga name, on every tab (amber and pulsing until started, then green). Progress is shown in the button.
+- Silent auto-start at page load: works without a click only when Chrome already has the model on the device; if Chrome refuses, the button stays. The Status tab button still works.
+
 ## v30 (2026-11-25)
 - Import PDF and Word (.docx) as well as .txt/.md/.csv for field reports. Files are read on the device with bundled, lazy-loaded readers (pdf.js, Mammoth); nothing is uploaded and it works offline (readers are pre-loaded after start). Limits: 8 MB, 40 PDF pages, 30,000 characters; scanned PDFs give a clear message.
 - UI text and docs state the accepted inputs (paste, PDF, Word, text). e2e covers .docx, .pdf and an empty PDF offline. Hosting serves .mjs as JavaScript.
