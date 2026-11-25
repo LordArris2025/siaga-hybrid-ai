@@ -48,23 +48,67 @@ const hazIcon = (h: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC
 const ULABEL: Record<number, string> = { 5: "Critical", 4: "High", 3: "Elevated", 2: "Moderate", 1: "Low" };
 const routeLabel = (r: Route) => (r === "on_device" ? "on-device (Nano)" : r === "rules" ? "rules (limited mode)" : "cloud");
 
-let job: { i: number; n: number; t1: number; stop: boolean } | null = null;
+type Step = { key: string; label: string };
+const STEPS_REPORT: Step[] = [
+  { key: "read", label: "Reading the report" },
+  { key: "extract", label: "Gemini Nano (on this device) is extracting the facts" },
+  { key: "validate", label: "Checking the AI output against the safety rules" },
+  { key: "names", label: "Finding personal names so they can be masked" },
+  { key: "save", label: "Saving to the priority board" },
+];
+const STEPS_SITREP: Step[] = [
+  { key: "mask", label: "Personal data masked on this device" },
+  { key: "leak", label: "Final leakCheck before anything is sent" },
+  { key: "cloud", label: "Sending masked text to Gemini (App Check verified) and waiting for the report" },
+  { key: "done", label: "Situation report received" },
+];
+/** Checklist: finished steps get a tick, the current step a spinner, the rest are dimmed. */
+function stepsHtml(steps: Step[], active: string, detail?: string, failed = false): string {
+  const ai = steps.findIndex((s) => s.key === active);
+  return `<ol class="steps">${steps.map((s, i) => {
+    const st = failed && i === ai ? "bad" : i < ai || (s.key === "done" && ai === i) ? "done" : i === ai ? "act" : "todo";
+    const mark = st === "done" ? "✓" : st === "bad" ? "!" : st === "act" ? `<span class="spin sm" aria-hidden="true"></span>` : "";
+    return `<li class="${st}"><span class="mk">${mark}</span><span>${esc(s.label)}${i === ai && detail ? ` <i>(${esc(detail)})</i>` : ""}</span></li>`;
+  }).join("")}</ol>`;
+}
+/** Minimal, safe markdown for the Gemini report: escape first, then headings, bold, italics and bullets. */
+function mdToHtml(src: string): string {
+  const inl = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s).,;:]|$)/g, "$1<i>$2</i>");
+  let html = "", inList = false;
+  for (const raw of src.split("\n")) {
+    const line = raw.trimEnd(), li = line.match(/^\s*[*-]\s+(.*)$/), h = line.match(/^#{1,4}\s+(.*)$/);
+    if (li) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${inl(li[1])}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (h) html += `<h4>${inl(h[1])}</h4>`; else if (line.trim()) html += `<p>${inl(line)}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
+
+let job: { i: number; n: number; t1: number; stop: boolean; stage: string; detail?: string } | null = null;
 let timer: number | undefined;
 const progressHtml = () => job
   ? `<div class="progress"><span class="spin" aria-hidden="true"></span><span>Analysing report <b>${job.i}</b> of <b>${job.n}</b> on this device…
      <b id="el">${Math.round((Date.now() - job.t1) / 1000)} s</b></span><button class="sec" id="stop">Stop</button></div>
+     ${stepsHtml(STEPS_REPORT, job.stage, job.detail)}
      <div class="mut">Gemini Nano runs on your computer, so this takes a few seconds per report. The first report is slowest because Chrome loads the model into memory.</div>`
   : "";
+function refreshProgress() {
+  const m = document.getElementById("msg");
+  if (!m || !job) return;
+  m.innerHTML = progressHtml();
+  document.getElementById("stop")?.addEventListener("click", () => { if (job) job.stop = true; });
+}
 async function runBatch(texts: string[]) {
   if (job || !texts.length) return;
-  job = { i: 0, n: texts.length, t1: Date.now(), stop: false };
+  job = { i: 0, n: texts.length, t1: Date.now(), stop: false, stage: "read" };
   timer = window.setInterval(() => { const el = document.getElementById("el"); if (el && job) el.textContent = Math.round((Date.now() - job.t1) / 1000) + " s"; }, 500);
   try {
     for (const t of texts) {
       if (job.stop) break;
-      job.i++; job.t1 = Date.now();
+      job.i++; job.t1 = Date.now(); job.stage = "read"; job.detail = undefined;
       await renderLaporan();
-      const r = await extractReport(t);
+      const r = await extractReport(t, (k, d) => { if (job) { job.stage = k; job.detail = d; refreshProgress(); } });
+      if (job) { job.stage = "save"; job.detail = undefined; refreshProgress(); }
       await put<Stored>("reports", { id: uid(), at: Date.now(), text: t, report: r.report, route: r.route, note: r.note, names: r.names, timing: r.timing, ms: Date.now() - job.t1 });
     }
   } finally { window.clearInterval(timer); job = null; await renderLaporan(); }
@@ -151,11 +195,26 @@ async function renderSitrep() {
     <div class="gate ${leak.ok ? "ok" : "bad"}">leakCheck: ${leak.ok ? "PASS, 0 PII detected" : "BLOCKED: " + esc(leak.findings.join("; "))}</div><br>
     <button class="act" id="go" ${!reports.length || !leak.ok || !online() || !firebaseConfigured() ? "disabled" : ""}>I approve: send to cloud &amp; generate sitrep</button>
     <div class="mut">${!online() ? "Offline: the cloud sitrep waits for a connection." : !firebaseConfigured() ? "Firebase is not configured (.env.local)." : ""}</div></section>
-  <section class="panel"><h2>Situation report</h2><pre id="out">${esc(lastSitrep) || "(not generated yet)"}</pre></section>`;
+  <section class="panel"><h2>Situation report</h2><div id="prog"></div><div id="out" class="md">${lastSitrep ? mdToHtml(lastSitrep) : '<span class="mut">(not generated yet)</span>'}</div>${lastSitrep && !lastSitrep.startsWith("Error") ? '<button class="sec" id="cp">Copy text</button>' : ""}</section>`;
+  document.getElementById("cp")?.addEventListener("click", () => navigator.clipboard?.writeText(lastSitrep));
   document.getElementById("go")!.onclick = async () => {
-    const out = document.getElementById("out")!; out.textContent = "Generating...";
-    try { lastSitrep = (await sitrep(payload, vault)).text; } catch (e) { lastSitrep = "Error: " + (e as Error).message; }
-    out.textContent = lastSitrep;
+    const out = document.getElementById("out")!, prog = document.getElementById("prog")!, go = document.getElementById("go") as HTMLButtonElement;
+    go.disabled = true; out.innerHTML = ""; const t0 = Date.now();
+    let cur = "mask";
+    const draw = (failed = false, d?: string) => { prog.innerHTML = `<div class="progress"><span class="spin" aria-hidden="true"></span><span>Generating the situation report… <b id="el2">${Math.round((Date.now() - t0) / 1000)} s</b></span></div>` + stepsHtml(STEPS_SITREP, cur, d, failed); };
+    draw();
+    const tick = window.setInterval(() => { const e = document.getElementById("el2"); if (e) e.textContent = Math.round((Date.now() - t0) / 1000) + " s"; }, 500);
+    try {
+      lastSitrep = (await sitrep(payload, vault, (k) => { cur = k; draw(); })).text;
+      prog.innerHTML = `<div class="mut">Done in ${Math.round((Date.now() - t0) / 1000)} s. Only the masked text above was sent.</div>`;
+      out.innerHTML = mdToHtml(lastSitrep);
+    } catch (e) {
+      const m = (e as Error).message;
+      lastSitrep = "Error: " + m;
+      const hint = /403|app.?check|forbidden|permission/i.test(m) ? "Request refused: check that App Check is set up and this device's debug token is registered (docs/SETUP_FIREBASE.md)." : /offline|network|fetch/i.test(m) ? "No connection: try again when online." : "";
+      prog.innerHTML = stepsHtml(STEPS_SITREP, cur, undefined, true);
+      out.innerHTML = `<div class="gate bad">${esc(m)}</div>${hint ? `<div class="mut">${esc(hint)}</div>` : ""}`;
+    } finally { window.clearInterval(tick); go.disabled = false; }
   };
 }
 
@@ -171,7 +230,9 @@ function renderStatus() {
     <div class="mut">Firebase: ${firebaseConfigured() ? "configured" : "not configured (rules mode only)"}.</div></section>`;
   document.getElementById("nn")!.onclick = async () => {
     const p = document.getElementById("np")!;
-    try { await initOnDevice((x) => (p.textContent = ` ${Math.round(x * 100)}%`)); nanoState = "ready"; p.textContent = " ready"; }
+    const nb = document.getElementById("nn") as HTMLButtonElement; nb.disabled = true;
+    p.innerHTML = ` <span class="spin sm" aria-hidden="true"></span> Starting Gemini Nano… the first time Chrome may download the model (this can take several minutes).`;
+    try { await initOnDevice((x) => (p.innerHTML = ` <span class="spin sm" aria-hidden="true"></span> Downloading the on-device model: ${Math.round(x * 100)}%`)); nanoState = "ready"; p.textContent = " ✓ ready: Gemini Nano is running on this device"; }
     catch (e) {
       nanoState = "failed";
       const m = (e as Error).message;
@@ -179,6 +240,7 @@ function renderStatus() {
         ? " Firebase config is missing. Create .env.local with your Firebase web config (see docs/SETUP_FIREBASE.md), then restart ./run.sh."
         : " failed: " + m;
     }
+    nb.disabled = false;
     badges();
   };
   document.getElementById("so")!.onclick = () => { simOffline = !simOffline; badges(); renderStatus(); };

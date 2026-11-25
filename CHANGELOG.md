@@ -1,4 +1,9 @@
 # Changelog
+## v27 (2026-11-25)
+- Visible progress everywhere: per-report step checklist, cloud sitrep step checklist with elapsed time and readable errors, Start Nano download progress.
+- Situation report rendered as formatted text (escape-first markdown) with a Copy button.
+- New docs/HOW_IT_WORKS.md (flood walkthrough with flow diagram) for judges; COMPLIANCE updated: Nano, cloud sitrep and App Check (dev) verified.
+
 ## v26 (2026-11-24)
 - Docs: ARCHITECTURE gains "Reliability layers around Nano" (two passes, validation, over-flag guard, fallback, App Check, progress UI); TESTING updated.
 

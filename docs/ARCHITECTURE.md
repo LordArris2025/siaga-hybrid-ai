@@ -45,7 +45,7 @@ Nano proposes a structured report; the deterministic rules check it. Flags confi
 - **Over-flag guard:** more than three model-only flags are all discarded (the card says how many).
 - **Fallback:** if Nano is unavailable or fails, the rule extractor runs (limited mode); it also sets the urgency floor.
 - **App Check:** AI Logic calls are protected by App Check (reCAPTCHA Enterprise; debug token in dev only, never committed). Setup: `docs/SETUP_FIREBASE.md`.
-- **UI:** reports run sequentially with a progress spinner, elapsed time and a Stop button (`src/main.ts`, `runBatch`).
+- **UI:** reports run sequentially with a spinner, elapsed time, a Stop button and a step checklist driven by stage callbacks from `extractReport` and `sitrep` (`src/main.ts`, `runBatch`, `stepsHtml`). The Gemini report is rendered through a small escape-first markdown renderer.
 
 ## Known limitations
 - **Nano availability:** Chrome desktop only; needs a model download and roughly 22 GB free disk; not in mobile Chrome. If unavailable, the app uses limited rules mode.

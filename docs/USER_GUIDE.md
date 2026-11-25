@@ -15,7 +15,10 @@
 - The AI can raise urgency by at most one level above the rule baseline, and it can never lower it below the rule floor.
 
 ## While reports are being analysed
-Gemini Nano runs on your computer, so each report takes roughly 7 to 25 seconds (the first one is slowest because Chrome loads the model). A spinner shows "report N of M" with elapsed seconds, cards appear one by one, and **Stop** cancels the rest. Measured timings are in `eval/RESULTS.md`.
+A checklist under the spinner shows the current step for each report: reading, Gemini Nano extraction, checking against the rules, name detection, saving. Gemini Nano runs on your computer, so each report takes roughly 7 to 25 seconds (the first one is slowest because Chrome loads the model). A spinner shows "report N of M" with elapsed seconds, cards appear one by one, and **Stop** cancels the rest. Measured timings are in `eval/RESULTS.md`.
+
+## Situation report
+On **Sitrep & Wire**, check the Wire view and the leakCheck result, then press approve. A checklist shows masking, the final leakCheck, sending to Gemini and receiving the report, with elapsed time. The report is shown formatted (headings, bold, bullets) and can be copied. If it fails, the message says why (for example App Check or no connection).
 
 ## Badges
 The header badges show Online/Offline and the on-device AI state (green when Nano is ready). Use fictional data only. Siaga is a prototype and not an official system; in an emergency call 999.

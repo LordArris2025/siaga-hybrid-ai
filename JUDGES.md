@@ -7,6 +7,8 @@
 | Source code | This public repository (Apache-2.0) |
 | Platform | Web (Chrome desktop). iOS is not built; nothing in this repo claims it. |
 
+Start with [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): the whole pipeline explained with a flood example.
+
 ## Measured on a real machine
 Gemini Nano ran on desktop Chrome 158 (Apple Silicon) through Firebase AI Logic: all 6 sample flood reports were processed on-device, 7 to 24 s each. Details, including over-flagging we observed and how Siaga bounds it, are in [eval/RESULTS.md](eval/RESULTS.md).
 

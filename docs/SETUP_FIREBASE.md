@@ -36,7 +36,7 @@ Run `./run.sh`. The Status tab should say "Firebase: configured".
 Firebase enforces App Check for AI Logic. Without it, cloud calls fail.
 1. Google Cloud console → reCAPTCHA Enterprise → create a **website** key for your hosting domain (`<project>.web.app`). Do **not** add `localhost` to its allowed domains.
 2. Firebase console → **Security → App Check → Apps** → register the web app with **reCAPTCHA Enterprise** and paste the key. Put the same key in `VITE_APPCHECK_SITE_KEY`.
-3. For local testing, run `./run.sh` and open DevTools. Siaga enables a debug token in dev mode and prints it in the console as `App Check debug token: ...`. Register it under **App Check → Apps → ⋮ → Manage debug tokens**. Never commit this token.
+3. In Firebase the provider is listed as **Fraud Defense (formerly reCAPTCHA Enterprise)**; use that one, not plain reCAPTCHA. For local testing, run `./run.sh`, open DevTools and click Status → Start Nano. Siaga enables a debug token in dev mode and prints it in the console as `Firebase App Check debug token: ...`. Register it under **App Check → Apps → ⋮ → Manage debug tokens**. Never commit this token.
 
 ## 5. Test the cloud sitrep
 1. Reports → **Flood sample** → Sitrep & Wire. Check the Wire view shows tokens only and `leakCheck: PASS`.

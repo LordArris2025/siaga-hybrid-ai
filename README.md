@@ -3,10 +3,12 @@
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v26 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v27 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
 ![Siaga priority board](docs/screenshots/01_reports.png)
 ![Wire view](docs/screenshots/02_wire_view.png)
+
+New here? Read [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): a flood example followed step by step, with a flow diagram.
 
 ## The problem
 Floods, landslides and earthquakes cut connectivity at the moment coordinators most need to triage messy field reports. The same reports contain sensitive personal data about victims (names, national ID numbers, medical conditions). A cloud-only tool fails offline and leaks data; an offline-only tool cannot synthesise many reports into a long situation report.

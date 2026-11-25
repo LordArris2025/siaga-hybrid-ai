@@ -59,27 +59,36 @@ export async function initOnDevice(onProgress?: (p: number) => void): Promise<vo
 }
 
 /** Extract a structured report. Falls back to deterministic rules (never to the cloud) if Nano fails. */
-export async function extractReport(text: string): Promise<Extracted> {
+export type Stage = (key: string, detail?: string) => void;
+
+export async function extractReport(text: string, onStage: Stage = () => {}): Promise<Extracted> {
   if (firebaseConfigured()) {
     try {
       let lastErr: Error = new Error("no attempt");
       for (let attempt = 0; attempt < 2; attempt++) { // one retry if the model returns malformed or invalid JSON
+        onStage("extract", attempt ? "retrying: the first answer was malformed" : undefined);
         const t0 = performance.now();
         const res = await extractModel().generateContent(`${EXTRACT_SYSTEM}\n\nREPORT:\n${text}`);
         const tExtract = performance.now() - t0;
         if (res.response.inferenceSource === InferenceSource.IN_CLOUD) throw new Error("content that may contain PII must not go to the cloud"); // defence in depth
         try {
+          onStage("validate");
           const report = mergeWithRules(validateReport(parseJsonObject(res.response.text()), text), text);
           const t1 = performance.now();
+          onStage("names");
           const names = await detectNames(text, true);
           return { report, route: "on_device", names, timing: { extract: tExtract, names: performance.now() - t1 } };
         } catch (e) { lastErr = e as Error; }
       }
       throw lastErr;
     } catch (e) {
+      onStage("validate", "using keyword rules (limited mode)");
+      onStage("names");
       return { report: ruleExtract(text), route: "rules", note: `Limited mode (rules): ${(e as Error).message}`, names: await detectNames(text, false) };
     }
   }
+  onStage("validate", "using keyword rules (Firebase not configured)");
+  onStage("names");
   return { report: ruleExtract(text), route: "rules", note: "Firebase not configured: rules mode", names: await detectNames(text, false) };
 }
 
@@ -106,10 +115,13 @@ export function buildPayload(texts: string[], vault: Vault): { payload: string; 
 }
 
 /** Cloud sitrep. Re-runs leakCheck and refuses to send on any finding. */
-export async function sitrep(payload: string, vault: Vault): Promise<SitrepResult> {
+export async function sitrep(payload: string, vault: Vault, onStage: Stage = () => {}): Promise<SitrepResult> {
+  onStage("leak");
   const gate = leakCheck(payload, vault);
   if (!gate.ok) throw new Error("Blocked by leakCheck: " + gate.findings.join("; "));
   if (!navigator.onLine) throw new Error("Offline: cloud sitrep deferred");
+  onStage("cloud");
   const res = await cloudModel().generateContent(`${SITREP_SYSTEM}\n\n${payload}`);
+  onStage("done");
   return { text: res.response.text(), payload };
 }
