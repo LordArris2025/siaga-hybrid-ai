@@ -1,4 +1,7 @@
 # Changelog
+## v29 (2026-11-25)
+- Live deploy verified at https://siaga-hybrid-ai.web.app (Nano, Wire view, cloud sitrep with App Check, no debug token). Web API key restricted to the hosting domains. JUDGES and COMPLIANCE updated. No app code changed.
+
 ## v28 (2026-11-25)
 - Firebase Hosting config added (`firebase.json`, `.firebaserc`, SPA rewrite, asset caching, basic security headers) and `npm run deploy`. No app code changed.
 

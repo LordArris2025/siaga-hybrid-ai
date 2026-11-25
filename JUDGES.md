@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Demo video (YouTube, under 3 minutes) | **PENDING: link added before submission** |
-| Live app (no login) | **PENDING: Firebase Hosting URL added before submission** |
+| Live app (no login) | https://siaga-hybrid-ai.web.app (Chrome desktop recommended for on-device Gemini Nano) |
 | Source code | This public repository (Apache-2.0) |
 | Platform | Web (Chrome desktop). iOS is not built; nothing in this repo claims it. |
 

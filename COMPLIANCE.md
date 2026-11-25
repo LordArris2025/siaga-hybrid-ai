@@ -9,13 +9,14 @@ Every claim in the README and Devpost text must match a row below. "Pending" ite
 | Uses Firebase AI Logic hybrid inference at runtime | Done; verified on a live Firebase project (Spark plan, Gemini Developer API) | `src/ai/client.ts` |
 | On-device inference (Gemini Nano) works | Done; verified on Chrome 158 (Apple Silicon), 7 to 24 s per report | `eval/RESULTS.md` |
 | Cloud situation report works | Done; generated from the masked payload with App Check | `docs/HOW_IT_WORKS.md` |
-| App Check enabled | Done for development (Fraud Defense / reCAPTCHA Enterprise key registered, debug token); production domain key follows hosting | `docs/SETUP_FIREBASE.md` |
-| Free, unrestricted live link until 17 Dec 2026 | Pending | Hosting URL in JUDGES.md |
+| App Check enabled | Done; verified on the live domain without a debug token (Fraud Defense / reCAPTCHA Enterprise key for `siaga-hybrid-ai.web.app`). Debug token used for local development only | `docs/SETUP_FIREBASE.md` |
+| Live link on Firebase Hosting (Spark plan, no login) | Done; deployed and tested end to end (Nano, Wire view, cloud sitrep) on 25 Nov 2026. Must stay up until 17 Dec 2026 | https://siaga-hybrid-ai.web.app, `firebase.json` |
+| Web API key restricted to the app's domains | Done (website restrictions: hosting domains and localhost) | Google Cloud Credentials |
 | Video under 3 minutes, YouTube public, shows the app running | Pending | Link in JUDGES.md |
 | Works offline | Done (tested) | `tests/e2e.mjs`: 0 external requests, reports saved |
 | No PII in cloud payloads (validated IDs, registered names, titled/patronymic names) | Done (tested), with limits | `tests/privacy.spec.ts`, `tests/e2e.mjs`; limits in ARCHITECTURE |
 | PII never falls back to the cloud | Done (design + code) | `ONLY_ON_DEVICE` mode; route check in `extractReport` |
-| No secrets in repo | Done at v28 (scan run) | `.gitignore`, `.env.example` only |
+| No secrets in repo | Done at v29 (scan run) | `.gitignore`, `.env.example` only |
 | Only synthetic data | Done | `samples/*.json` |
 | Pre-existing work disclosed | Done | `PRIOR_WORK.md` |
 | No third-party logos/brands implying affiliation | Done | UI shows "prototype, not an official system" |
