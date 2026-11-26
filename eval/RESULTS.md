@@ -1,4 +1,4 @@
-# Evaluation results (v32)
+# Evaluation results (v38)
 
 ## Rule extractor (deterministic baseline and safety floor)
 Primary dataset: `eval/reports.json`, **20** hand-written synthetic English reports (including hard cases). Reproduce: `npx vite-node eval/run.ts`. A secondary Malay version of the same 20 reports is in `eval/reports_ms.json` (`npx vite-node eval/run.ts ms`).
@@ -37,9 +37,6 @@ Chrome 158 on Apple Silicon (MacBook Air), Firebase AI Logic `ONLY_ON_DEVICE`, t
 | Correct, well-grounded extractions | the rest (hazard, place, people count, vulnerable groups) |
 
 Changes made in v23 because of this: (1) trailing-comma repair plus one retry before falling back to rules; (2) flags only the model proposed are shown as unconfirmed ("?" tag), and the model may raise urgency by at most one level over the rule baseline; (3) the rules now also find places introduced by "in/at/near" and place words (Kampung, Taman, Jalan...). Nano has not yet been re-measured after these changes.
-
-## Gemini Nano (on-device)
-**Not yet measured.** Pending a real Chrome run. Will report: extraction accuracy on the English set, latency, and failure cases.
 
 ## Privacy canary
 `tests/e2e.mjs`: 0 occurrences of the synthetic PII values in the Wire payload; 0 external requests. Includes a report with unregistered titled names ("Mr Ahmad Faizal bin Hassan", "Mrs Zainab binti Omar"), which are masked by rules. Bare names without title or patronymic are covered only by the Nano pass, which is **not yet measured**; see ARCHITECTURE known limitations.

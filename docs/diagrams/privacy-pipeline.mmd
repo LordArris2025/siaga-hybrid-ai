@@ -1,0 +1,14 @@
+flowchart LR
+  A["Report text"] --> S1["Validated patterns<br/>NRIC, card (Luhn), phone,<br/>e-mail, house number + street"]
+  A --> S2["Names<br/>title or patronymic rules,<br/>Nano name pass (verbatim),<br/>shelter register"]
+  S1 --> VT["Vault (RAM only)<br/>[NRIC_1] [NAME_1] [PHONE_1] ..."]
+  S2 --> VT
+  VT --> P["Sanitised payload"]
+  P --> LC1{"leakCheck<br/>(Wire view)"}
+  LC1 -- "findings: blocked" --> X1["Nothing is sent"]
+  LC1 -- pass --> W["Wire view: user reads it"]
+  W --> OK{"User approves?"}
+  OK -- no --> X1
+  OK -- yes --> LC2{"leakCheck again<br/>inside sitrep()"}
+  LC2 -- "findings: blocked" --> X1
+  LC2 -- pass --> CL["Firebase AI Logic, cloud Gemini"]

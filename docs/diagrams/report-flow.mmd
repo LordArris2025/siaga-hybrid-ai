@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  actor User
+  participant UI as Siaga UI
+  participant Nano as Gemini Nano (on-device)
+  participant Rules as Keyword rules
+  participant DB as IndexedDB
+  User->>UI: paste text or import PDF / Word / .txt
+  UI->>UI: read the file on the device (nothing is uploaded)
+  UI->>Nano: extract JSON (ONLY_ON_DEVICE)
+  Nano-->>UI: JSON proposal
+  UI->>UI: validate: evidence_quote must appear verbatim in the report
+  UI->>Rules: extract again, compute urgency floor
+  Rules-->>UI: floor + confirmed flags
+  UI->>UI: merge: model-only flags marked "?", urgency = max(floor, min(model, floor+1))
+  UI->>Nano: second pass: list person names (ONLY_ON_DEVICE)
+  Nano-->>UI: names (each checked verbatim)
+  UI->>DB: save report (device only)
+  Note over UI,Rules: If Nano is unavailable or fails twice, the rules alone are used (limited mode). The report never goes to the cloud.

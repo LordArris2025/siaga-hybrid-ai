@@ -1,0 +1,15 @@
+flowchart TD
+  T["Report text"] --> R["Keyword rules (English + Malay)"]
+  T --> N["Gemini Nano proposes JSON"]
+  R --> F["Urgency floor + rule-confirmed flags"]
+  N --> V{"Valid JSON and<br/>evidence_quote found<br/>verbatim in the text?"}
+  V -- "no, retry once, then" --> L["Limited mode: rules only"]
+  V -- yes --> M["Merge with rules"]
+  F --> M
+  M --> C{"More than 3 flags<br/>only the model proposed?"}
+  C -- yes --> D["Discard them all<br/>(card says how many)"]
+  C -- no --> U["Keep them, shown dashed with ?"]
+  D --> X["urgency = max(floor, min(model, floor + 1))"]
+  U --> X
+  L --> Z["Priority board"]
+  X --> Z

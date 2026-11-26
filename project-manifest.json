@@ -1,0 +1,38 @@
+{
+  "project": {
+    "name": "Siaga",
+    "tagline": "Offline-first disaster field-report triage with on-device privacy",
+    "meaning": "siaga (Malay): on alert, ready to act",
+    "acronym": "Structure, Identify, Anonymise, Generate, Act",
+    "version": "v36",
+    "lastUpdated": "2026-11-26",
+    "contest": "Firebase #BuildHybridAI Hackathon 2026",
+    "category": "Best Web/Chrome App",
+    "platform": "Web (desktop Chrome 139 or newer)",
+    "liveApp": "https://siaga-hybrid-ai.web.app",
+    "staticSummary": "https://siaga-hybrid-ai.web.app/about.html",
+    "demoVideo": "PENDING",
+    "repository": "PENDING",
+    "license": "Apache-2.0"
+  },
+  "ai": {
+    "onDevice": { "model": "Gemini Nano (Chrome Prompt API)", "inferenceMode": "ONLY_ON_DEVICE", "source": "src/ai/client.ts" },
+    "cloud": { "model": "gemini-3.5-flash-lite", "inferenceMode": "ONLY_IN_CLOUD", "source": "src/ai/client.ts" },
+    "sdk": "firebase 13.4 (firebase/ai, Firebase AI Logic)",
+    "appCheck": "reCAPTCHA Enterprise"
+  },
+  "claims": [
+    { "claim": "Personal data never falls back to the cloud", "verify": "src/ai/client.ts: extraction uses ONLY_ON_DEVICE and throws if Nano is unavailable" },
+    { "claim": "Every AI flag quotes the original text or is dropped", "verify": "src/triage/schema.ts: evidence_quote must exist verbatim in the source" },
+    { "claim": "Model cannot lower urgency below the rules floor", "verify": "src/triage/rules.ts: mergeWithRules" },
+    { "claim": "Nothing leaves without a leak check and user approval", "verify": "src/privacy/leakCheck.ts and the approve button in src/main.ts" },
+    { "claim": "Triage, masking and file import work offline with 0 outbound requests", "verify": "tests/e2e.mjs (10 checks, run with the network off)" }
+  ],
+  "tests": { "unit": 34, "e2eOffline": 10, "ruleEvalReports": 20 },
+  "limits": [
+    "Gemini Nano is desktop Chrome only and needs about 22 GB free disk",
+    "Decision support prototype, not an official system; synthetic data only",
+    "iOS and Android are not built"
+  ],
+  "docs": ["JUDGES.md", "docs/ARCHITECTURE.md", "docs/TECH_SPEC.md", "docs/INTERFACES.md", "docs/HOW_IT_WORKS.md", "COMPLIANCE.md", "PRIOR_WORK.md", "eval/RESULTS.md"]
+}

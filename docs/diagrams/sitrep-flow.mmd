@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  actor User
+  participant UI as Siaga UI
+  participant Vault as Vault + leakCheck (RAM)
+  participant AC as App Check
+  participant AIL as Firebase AI Logic
+  participant G as Gemini (cloud)
+  User->>UI: open Sitrep and Wire
+  UI->>Vault: sanitise every report (PII becomes tokens)
+  Vault-->>UI: payload + leakCheck result
+  UI-->>User: Wire view: the exact text that would leave the device
+  User->>UI: I approve
+  UI->>Vault: leakCheck again (blocks on any finding)
+  UI->>AC: get App Check token
+  UI->>AIL: sanitised payload (ONLY_IN_CLOUD) + token
+  AIL->>G: generate situation report
+  G-->>UI: report (no personal data)
+  UI-->>User: formatted report + Copy button

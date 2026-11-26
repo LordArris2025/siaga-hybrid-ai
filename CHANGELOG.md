@@ -1,4 +1,22 @@
 # Changelog
+## v38 (2026-11-26)
+- COMPLIANCE re-checked against the full official rules text: added government-employment eligibility, entrant and ownership, post-deadline freeze, video logo rule, and the note that judges may judge from text, images and video alone. No application code changed.
+
+## v37 (2026-11-26)
+- Documentation completeness: docs/SUBMISSION_TEXT.md (Devpost text and YouTube description), TESTING rewritten (every unit test and e2e check by file, manual tests, pre-submission checklist, what is not tested), SECURITY.md, README layout updated. No application code changed.
+
+## v36 (2026-11-26)
+- Made the project easy for automated (AI) reviewers: static `about.html` and `llms.txt` served by the live app (the app itself is JavaScript-rendered), `project-manifest.json`, JSON-LD and a `<noscript>` summary in `index.html`, and a claims-and-verification table in JUDGES. JUDGES step 2 corrected (Nano now auto-starts when the model is already on the device). No logic changed.
+
+## v35 (2026-11-26)
+- New docs/TECH_SPEC.md: technology stack with versions, component functions, runtime requirements, interfaces and measured limits. Linked from the docs index, README and ARCHITECTURE. No application code changed.
+
+## v34 (2026-11-26)
+- Documentation completeness pass: README now has Links, Inspiration, How I built it, Models and tools used, Hosting, Evaluation, Tests and checks, What's next and Repository layout. USER_GUIDE rewritten as a step-by-step guide with screenshots. Real Chrome screenshots (Gemini Nano, Wire view, situation report, header) replace the old ones. QR code for the live app added. No application code changed.
+
+## v33 (2026-11-25)
+- Documentation pass against the official contest rules: five architecture diagrams (Mermaid sources in `docs/diagrams/`, PNGs in `docs/images/`), expanded ARCHITECTURE, new INTERFACES and LIVE_APP_FOR_JUDGES, docs index, COMPLIANCE mapped to the Devpost rules, JUDGES with a Stage 1 table and measured numbers, fuller PRIVACY, SAFETY and PRIOR_WORK, README with entry category, architecture image and criteria table. Removed a stale "Nano not yet measured" line from eval/RESULTS. `prepublic-check.sh` now also catches bold Pending rows. No app code changed.
+
 ## v32 (2026-11-25)
 - New original mascot logo (friendly shield with an alert light), larger in the header and used as the favicon. The header explains the name (*siaga*, Malay: on alert, ready to act) and the acronym S-I-A-G-A (Structure, Identify, Anonymise, Generate, Act). README and JUDGES carry the same text. No logic changed.
 

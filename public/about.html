@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About Siaga</title>
+<meta name="description" content="Siaga: offline-first disaster field-report triage. Gemini Nano on the device structures reports and masks personal data; only approved, sanitised text goes to cloud Gemini." />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<style>
+body{font:17px/1.55 system-ui,Arial,sans-serif;max-width:820px;margin:0 auto;padding:24px 16px 64px;color:#0b2540;background:#f3f7fa}
+h1{font-size:34px;margin:8px 0}h2{font-size:22px;margin-top:32px;color:#0f766e}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #cfdbe6;padding:8px;text-align:left;vertical-align:top}th{background:#e3edf5}
+code{background:#e3edf5;padding:1px 5px;border-radius:4px}a{color:#0f766e}
+</style>
+</head>
+<body>
+<img src="/logo.svg" alt="Siaga mascot" width="80" height="95" />
+<h1>Siaga</h1>
+<p><i>siaga</i> is Malay for "on alert, ready to act". <b>S</b>tructure · <b>I</b>dentify · <b>A</b>nonymise · <b>G</b>enerate · <b>A</b>ct. Entry for the Firebase #BuildHybridAI Hackathon 2026, category Best Web/Chrome App. <a href="/">Open the live app</a> (desktop Chrome, no login).</p>
+
+<h2>What it does</h2>
+<p>A field officer pastes or imports (PDF, Word, text) disaster reports. Gemini Nano, the model built into Chrome, structures and ranks them on the computer, with no network needed. Names, ID numbers and phone numbers become tokens on the device. The user reads the exact sanitised text in a Wire view and approves it. Only then does cloud Gemini (<code>gemini-3.5-flash-lite</code>, through Firebase AI Logic) write the situation report. If Nano is unavailable the app uses keyword rules and sends nothing to the cloud.</p>
+
+<h2>Flow</h2>
+<ol>
+<li>Report arrives (paste, PDF, Word, text). Nothing leaves the computer.</li>
+<li>Keyword rules (Malay and English) set a minimum urgency.</li>
+<li>Gemini Nano returns JSON: hazard, location, people, needs, vulnerable groups.</li>
+<li>Validation: every AI claim needs a verbatim quote from the report; unconfirmed claims are marked "?"; more than three are discarded; urgency can rise one level above the rules floor, never fall below it.</li>
+<li>Priority board, urgency 5 to 1.</li>
+<li>Personal data becomes tokens such as <code>[NAME_1]</code>; the map is kept in RAM only.</li>
+<li>Wire view shows the exact payload; <code>leakCheck</code> must pass; the user presses approve.</li>
+<li>App Check (reCAPTCHA Enterprise) plus Firebase AI Logic call cloud Gemini.</li>
+<li>Situation report with no personal data.</li>
+</ol>
+
+<h2>Claims and where to verify them</h2>
+<table>
+<tr><th>Claim</th><th>Where</th></tr>
+<tr><td>Personal data never falls back to the cloud</td><td><code>src/ai/client.ts</code>: <code>ONLY_ON_DEVICE</code>, throws if Nano is unavailable</td></tr>
+<tr><td>Every AI flag quotes the original text</td><td><code>src/triage/schema.ts</code>: <code>evidence_quote</code> checked verbatim</td></tr>
+<tr><td>Model cannot lower urgency below the rules floor</td><td><code>src/triage/rules.ts</code>: <code>mergeWithRules</code></td></tr>
+<tr><td>Nothing is sent without leak check and approval</td><td><code>src/privacy/leakCheck.ts</code>, approve button in <code>src/main.ts</code></td></tr>
+<tr><td>Works offline, 0 outbound requests</td><td><code>tests/e2e.mjs</code> (10 checks, network off); 34 unit tests</td></tr>
+</table>
+
+<h2>Measured</h2>
+<p>Gemini Nano on desktop Chrome 158 (Apple Silicon): 6 of 6 sample flood reports processed on the device, 7 to 24 s each. Cloud situation report about 4 s. Rule extractor on 20 labelled reports: hazard 100%, urgency within one level 100%.</p>
+
+<h2>Limits</h2>
+<p>Nano runs only in desktop Chrome and needs about 22 GB free disk. It can over-flag and is slow; Siaga bounds it with rules and the evidence check. Names without a title or patronymic can be missed if Nano misses them. Decision-support prototype, not an official system. Use synthetic data only. iOS and Android are not built.</p>
+
+<h2>More</h2>
+<p><a href="/llms.txt">llms.txt</a> lists the documentation (JUDGES.md, ARCHITECTURE.md, TECH_SPEC.md, INTERFACES.md, COMPLIANCE.md, PRIOR_WORK.md) in the public repository.</p>
+</body>
+</html>

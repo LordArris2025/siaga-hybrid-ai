@@ -1,0 +1,25 @@
+flowchart LR
+  U["Field coordinator<br/>desktop Chrome"] --> APP
+  subgraph DEVICE["This computer (original reports, names and IDs never leave it)"]
+    APP["Siaga web app<br/>Vite + TypeScript"]
+    DOC["Document import<br/>PDF and Word readers, bundled"]
+    NANO["Gemini Nano<br/>Chrome on-device model"]
+    RULES["Keyword rules<br/>urgency floor + offline fallback"]
+    PRIV["Privacy layer<br/>validators, name scanner,<br/>RAM vault, leakCheck"]
+    IDB[("IndexedDB<br/>reports + shelter register")]
+    APP --> DOC
+    APP <--> NANO
+    APP --> RULES
+    APP --> PRIV
+    APP <--> IDB
+  end
+  subgraph FB["Firebase (Spark plan, free)"]
+    HOST["Hosting<br/>siaga-hybrid-ai.web.app"]
+    AC["App Check<br/>reCAPTCHA Enterprise"]
+    AIL["Firebase AI Logic<br/>Gemini Developer API"]
+  end
+  GEM["Gemini in the cloud<br/>gemini-3.5-flash-lite"]
+  HOST -- "serves the static app" --> APP
+  APP -. "App Check token" .-> AC
+  PRIV -- "sanitised text only,<br/>after the user approves" --> AIL
+  AIL --> GEM

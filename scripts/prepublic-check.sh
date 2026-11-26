@@ -8,5 +8,8 @@ git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example' >/dev/null;
 git grep -InE "AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC )?PRIVATE KEY|APPCHECK_DEBUG_TOKEN[[:space:]]*[=:][[:space:]]*[\"'][0-9A-Fa-f-]{16,}" -- . ':!scripts/prepublic-check.sh' ':!update_siaga.sh' >/dev/null; [ $? -ne 0 ]; chk "no keys / private keys / App Check debug tokens in tracked files" $?
 git log -p --all 2>/dev/null | grep -qE 'AIza[0-9A-Za-z_-]{20,}'; [ $? -ne 0 ]; chk "no API key pattern anywhere in git history" $?
 grep -q "PENDING" JUDGES.md; [ $? -ne 0 ]; chk "JUDGES.md has no PENDING placeholders (video + live URL filled in)" $?
-grep -qE "^\| .* \| Pending" COMPLIANCE.md; [ $? -ne 0 ]; chk "COMPLIANCE.md has no Pending rows" $?
+grep -qE "REPOSITORY_URL|VIDEO_URL" docs/SUBMISSION_TEXT.md; [ $? -ne 0 ]; chk "docs/SUBMISSION_TEXT.md has no REPOSITORY_URL or VIDEO_URL placeholder" $?
+grep -q "REPO_URL" public/llms.txt; [ $? -ne 0 ]; chk "public/llms.txt has no REPO_URL placeholder (use the real repository URL)" $?
+grep -q "PENDING" project-manifest.json; [ $? -ne 0 ]; chk "project-manifest.json has no PENDING (video and repository filled in)" $?
+grep -qE "\*\*Pending\*\*|^\| .* \| Pending" COMPLIANCE.md; [ $? -ne 0 ]; chk "COMPLIANCE.md has no Pending rows" $?
 exit $fail
