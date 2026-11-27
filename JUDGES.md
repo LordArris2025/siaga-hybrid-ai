@@ -18,7 +18,7 @@ Start with [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): the whole pipeline expl
 Gemini Nano ran on desktop Chrome 158 (Apple Silicon) through Firebase AI Logic: all 6 sample flood reports were processed on-device, 7 to 24 s each. Details, including over-flagging we observed and how Siaga bounds it, are in [eval/RESULTS.md](eval/RESULTS.md).
 
 ## 2-minute way to try it
-1. Open the live link in **desktop Chrome**. Without Gemini Nano the app still works in a clearly labelled local-rules mode.
+1. Open the live link in **desktop Chrome**. Without Gemini Nano the app still works in a clearly labelled local-rules mode (rules only, nothing is sent to the cloud), and the demo video shows the full flow.
 2. **On-device AI** starts by itself if Chrome already has Gemini Nano; otherwise press the **Start on-device AI** button in the header (the first run downloads the model).
 3. **Reports → Load flood sample.** Each card shows urgency, needs and the route used ("on-device (Nano)" or "rules (limited mode)").
 4. **Status → Disconnect** (or DevTools Network → Offline). Add another report: it still works.

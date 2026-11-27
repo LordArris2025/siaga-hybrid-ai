@@ -16,7 +16,7 @@ Every claim in the README and Devpost text must match a row below. "Pending" ite
 | Demo video: public on YouTube, 3 minutes maximum, English or English subtitles, shows the project running on its target platform | **Pending** | link goes in JUDGES.md and the Devpost form |
 | Placeholders filled in (`docs/SUBMISSION_TEXT.md` REPOSITORY_URL and VIDEO_URL, `public/llms.txt` REPO_URL, `project-manifest.json` video and repository) | **Pending** (needs the final repository and video URLs; redeploy afterwards because `llms.txt` is served by the live app) | `public/llms.txt`, `project-manifest.json` |
 | Text description: how Firebase AI Logic is used, features, value, what was built during the submission period | **Pending** (written for the Devpost form from README, JUDGES and PRIOR_WORK) | - |
-| No production API keys, secrets, confidential data or PII in the repo, form or testing instructions | Done at v38 for the tree (scan run); `scripts/prepublic-check.sh` is run again before the repository is made public. The Firebase web key is public configuration and is restricted by domain | `.gitignore`, `.env.example` only |
+| No production API keys, secrets, confidential data or PII in the repo, form or testing instructions | Done at v40 for the tree (scan run); `scripts/prepublic-check.sh` is run again before the repository is made public. The Firebase web key is public configuration and is restricted by domain | `.gitignore`, `.env.example` only |
 | All submission materials in English | Done for the app, docs and samples; the video follows the rule above | - |
 | Eligibility (legal age, not in an embargoed or sanctioned country, not an employee of Google, Devpost or a government agency, internet access since 11 Nov 2026) | Author to confirm on the Devpost form. The rules also exclude anyone employed by a government agency; the author must confirm current employment status | - |
 | Entrant and ownership: entering as an individual, or on behalf of an organisation (the organisation must consent and the Submission must be solely owned by the entrant) | Author to decide before submitting | Devpost form |
@@ -37,7 +37,7 @@ Every claim in the README and Devpost text must match a row below. "Pending" ite
 | Works offline | Done (tested) | `tests/e2e.mjs`: 0 external requests, reports saved |
 | No PII in cloud payloads (validated IDs, registered names, titled/patronymic names) | Done (tested), with limits | `tests/privacy.spec.ts`, `tests/e2e.mjs`; limits in ARCHITECTURE |
 | PII never falls back to the cloud | Done (design + code) | `ONLY_ON_DEVICE` mode; route check in `extractReport` |
-| No secrets in repo | Done at v38 (scan run) | `.gitignore`, `.env.example` only |
+| No secrets in repo | Done at v40 (scan run) | `.gitignore`, `.env.example` only |
 | Only synthetic data | Done | `samples/*.json` |
 | Pre-existing work disclosed | Done | `PRIOR_WORK.md` |
 | No third-party logos/brands implying affiliation | Done | UI shows "prototype, not an official system" |

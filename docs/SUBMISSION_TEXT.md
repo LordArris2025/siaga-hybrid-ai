@@ -2,6 +2,25 @@
 
 Every statement below is backed by a row in [COMPLIANCE.md](../COMPLIANCE.md) or a file in this repository. Replace the two placeholders (video and repository link) before submitting.
 
+## Devpost form fields
+
+**Platform(s):** Web (Chrome) only. iOS and Android are not built.
+
+**Explain how your project meets the main technology requirement:**
+Siaga uses Firebase AI Logic hybrid inference (`firebase/ai`, Firebase JS SDK 13.4) in a web app, with the split enforced in code.
+On-device: personal data never leaves the browser. Gemini Nano (Chrome Prompt API, `InferenceMode.ONLY_ON_DEVICE`) reads each field report, extracts hazard, location, people count, needs and a proposed urgency, and detects person names. Every claim must quote the original words, and rule-based checks set a minimum urgency. If Nano is missing, the app does not fall back to the cloud.
+Cloud: only after the user approves the exact payload in the Wire view, and only after a final leak check passes, sanitised text (names, ID numbers and phone numbers replaced by tokens) is sent through Firebase AI Logic (`InferenceMode.ONLY_IN_CLOUD`) to `gemini-3.5-flash-lite`, which writes the situation report. Tokens are restored locally.
+Calls are protected by Firebase App Check (reCAPTCHA Enterprise), and the app is hosted on Firebase Hosting. Triage, masking and file import work fully offline (10 end-to-end checks, 0 outbound requests).
+
+**Working demo URL:** https://siaga-hybrid-ai.web.app
+
+**Testing instructions or credentials:**
+No login or credentials needed. Open https://siaga-hybrid-ai.web.app in desktop Chrome 139 or newer.
+1. If the header badge is not green, click **Start on-device AI** (Gemini Nano must be on the device; the one-time download needs about 22 GB free).
+2. **Reports → Load flood sample**, then run triage and open the priority board.
+3. **Shelter register → Load sample register**, then **Sitrep & Wire**: the payload shows tokens such as `[NRIC_1]` and the leak check shows PASS. Approve, then generate the situation report.
+Without Nano the app runs in limited mode (rules only, nothing is sent to the cloud). The demo video shows the full flow. Full guide, claims and how to verify them: JUDGES.md in the repository. Use synthetic data only.
+
 ## Tagline
 Disaster field-report triage that works offline and keeps victims' personal data on the device.
 
