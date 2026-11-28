@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Demo video (YouTube, under 3 minutes) | **PENDING: link added before submission** |
+| Demo video (YouTube, under 3 minutes) | https://youtu.be/ig8etBSnNhs |
 | Live app (no login) | https://siaga-hybrid-ai.web.app (Chrome desktop recommended for on-device Gemini Nano) |
 | Source code | This public repository (Apache-2.0) |
 | Platform / category | Web (Chrome desktop), entered for **Best Web/Chrome App** and the overall prizes. iOS and Android are not built; nothing in this repo claims them. |
@@ -48,6 +48,7 @@ The full table with status is in [COMPLIANCE.md](COMPLIANCE.md).
 | The model cannot lower urgency below the rules floor, and raises it by at most one level | `src/triage/rules.ts`: `mergeWithRules`; `tests/triage.spec.ts` |
 | Nothing leaves without a leak check and your approval | `src/privacy/leakCheck.ts`; the approve button in `src/main.ts` is disabled unless `leakCheck` passes |
 | Triage, masking, file import and the Wire view work offline with 0 outbound requests | `tests/e2e.mjs` (10 checks, network off): `npm run build` then see [docs/TESTING.md](docs/TESTING.md) |
+| All data is synthetic | `samples/flood.json` (note field), `samples/pack/README.md`, [DATA_SOURCES.md](DATA_SOURCES.md): invented names, IDs, phones and events; only four public-domain USGS photos are real |
 | Rule extractor quality | `npx vite-node eval/run.ts` reproduces [eval/RESULTS.md](eval/RESULTS.md) |
 
 ## Numbers we measured

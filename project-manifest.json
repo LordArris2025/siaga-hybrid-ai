@@ -11,7 +11,7 @@
     "platform": "Web (desktop Chrome 139 or newer)",
     "liveApp": "https://siaga-hybrid-ai.web.app",
     "staticSummary": "https://siaga-hybrid-ai.web.app/about.html",
-    "demoVideo": "PENDING",
+    "demoVideo": "https://youtu.be/ig8etBSnNhs",
     "repository": "https://github.com/LordArris2025/siaga-hybrid-ai",
     "license": "Apache-2.0"
   },

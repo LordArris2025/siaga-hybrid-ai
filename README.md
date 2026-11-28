@@ -7,7 +7,7 @@
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v42 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v44 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
 **Live app:** https://siaga-hybrid-ai.web.app (desktop Chrome, no login) · **Judges:** [JUDGES.md](JUDGES.md) and [how to try it](docs/LIVE_APP_FOR_JUDGES.md) · **Demo video:** linked in [JUDGES.md](JUDGES.md) and on the Devpost page
 
@@ -34,7 +34,7 @@ Built for the **Firebase #BuildHybridAI Hackathon 2026** (Devpost). Platform: **
 Floods, landslides and earthquakes cut connectivity at the moment coordinators most need to triage messy field reports. The same reports contain sensitive personal data about victims (names, national ID numbers, medical conditions). A cloud-only tool fails offline and leaks data; an offline-only tool cannot synthesise many reports into a long situation report.
 
 ## Inspiration
-The author spent 15 years as an IT Director running command-and-control centres and has worked in cybersecurity and government IT for over 25 years. In a flood or landslide the people at a coordination desk receive a stream of rushed, messy messages that name real victims, and they have to decide who is helped first. The tools that could help either need a connection that is often gone, or send those names to a server. Chrome now ships a small model (Gemini Nano) that runs on the device, and Firebase AI Logic can route work between that model and the cloud. That made it possible to keep the sensitive part on the computer and use the cloud only for the part that needs a large model.
+The author spent 15 years as an IT Director running command-and-control centres and has worked in cybersecurity and government IT for over 25 years. In a flood or landslide the people at a coordination desk receive a stream of rushed, messy messages that, in a real disaster, name real victims, and they have to decide who is helped first. Everything in this project uses invented data. The tools that could help either need a connection that is often gone, or send those names to a server. Chrome now ships a small model (Gemini Nano) that runs on the device, and Firebase AI Logic can route work between that model and the cloud. That made it possible to keep the sensitive part on the computer and use the cloud only for the part that needs a large model.
 
 ## What Siaga does
 1. **Structures field reports on-device.** Free-text reports typed, pasted or imported from PDF, Word or text files (English; Malay keywords are also understood by the rules) become a validated JSON record (hazard, location, people affected, vulnerable people, needs, urgency, verbatim evidence quote) with Gemini Nano via Firebase AI Logic. Works with no network.
@@ -162,7 +162,7 @@ Full index: [docs/README.md](docs/README.md).
     JUDGES.md, COMPLIANCE.md, PRIVACY.md, SAFETY.md, SECURITY.md, PRIOR_WORK.md, DATA_SOURCES.md, THIRD_PARTY.md, CHANGELOG.md, LICENSE
 
 ## Safety and data
-Prototype only. In an emergency call 999. All example data is synthetic; no real people appear anywhere. See [SAFETY.md](SAFETY.md).
+Prototype only. In an emergency call 999. All example data is synthetic: names, ID numbers, phone numbers and events are invented, and no real person appears. Some place names are real or realistic localities used only as settings. The only real photographs are four public-domain USGS landscape and damage photos (see [DATA_SOURCES.md](DATA_SOURCES.md)). See [SAFETY.md](SAFETY.md).
 
 ## License
 Apache-2.0, see [LICENSE](LICENSE).

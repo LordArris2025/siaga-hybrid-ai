@@ -1,6 +1,6 @@
 # Sample pack (all synthetic, all in English)
 
-Every name, ID number, phone number, event and image here is fictional. The images are drawn illustrations, not photographs.
+Every name, ID number, phone number and event here is invented; no real person appears. Any ID or phone number that happens to match someone is a coincidence. Some place names (for example Kelantan, Kampung and Taman names) are real or realistic localities used only as settings, and none of the described events happened. The images in `images/*.png` are drawn illustrations. The only real photographs are four public-domain USGS photos of landscapes and damage, with no identifiable people (credits in `images/real/ATTRIBUTION.md` and `DATA_SOURCES.md`).
 
 | File | Use | What to look for |
 |---|---|---|

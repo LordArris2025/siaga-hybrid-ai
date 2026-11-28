@@ -21,11 +21,14 @@ No login or credentials needed. Open https://siaga-hybrid-ai.web.app in desktop 
 3. **Shelter register → Load sample register**, then **Sitrep & Wire**: the payload shows tokens such as `[NRIC_1]` and the leak check shows PASS. Approve, then generate the situation report.
 Without Nano the app runs in limited mode (rules only, nothing is sent to the cloud). The demo video shows the full flow. Full guide, claims and how to verify them: JUDGES.md in the repository. Use synthetic data only.
 
+## Short problem statement (for form fields that ask why this matters)
+Drawing on 15 years as an IT Director running command-and-control centres, and more than 25 years in cybersecurity and government IT, I built Siaga for a coordination bottleneck I know well. In floods and landslides, coordinators receive rushed, unstructured reports that can name affected people, often while connectivity is unreliable or down. Tools that need a stable connection fail when the network does, and many that keep working send those names straight to a server. Siaga uses on-device AI (Gemini Nano in Chrome) where it is available, and Firebase AI Logic to route work between the device and the cloud: sensitive details are handled locally, and the cloud sees only approved, sanitised text to write the situation report. It is a prototype that uses synthetic data only. It is not an official emergency system.
+
 ## Tagline
 Disaster field-report triage that works offline and keeps victims' personal data on the device.
 
 ## Inspiration
-In a flood or landslide, the people at a coordination desk receive a stream of rushed, messy messages that name real victims, and they must decide who is helped first. The tools that could help either need a connection that is often gone, or send those names to a server. I spent 15 years as an IT Director running command-and-control centres, and more than 25 years in cybersecurity and government IT. Chrome now ships a small model, Gemini Nano, that runs on the device, and Firebase AI Logic can route work between that model and the cloud. That made a split possible: keep the sensitive part on the computer and use the cloud only for the part that needs a large model.
+In a flood or landslide, the people at a coordination desk receive a stream of rushed, messy messages that, in a real disaster, name real victims, and they must decide who is helped first. Everything in this project uses invented data. The tools that could help either need a connection that is often gone, or send those names to a server. I spent 15 years as an IT Director running command-and-control centres, and more than 25 years in cybersecurity and government IT. Chrome now ships a small model, Gemini Nano, that runs on the device, and Firebase AI Logic can route work between that model and the cloud. That made a split possible: keep the sensitive part on the computer and use the cloud only for the part that needs a large model.
 
 ## What it does
 Siaga ("on alert, ready to act" in Malay) turns free-text disaster reports into a ranked priority board.
@@ -65,7 +68,7 @@ TypeScript, Vite, Firebase AI Logic, Gemini Nano (Chrome Prompt API), Gemini 3.5
 ## Links
 - Try it: https://siaga-hybrid-ai.web.app (desktop Chrome, no login)
 - Code: https://github.com/LordArris2025/siaga-hybrid-ai (Apache-2.0)
-- Video: VIDEO_URL
+- Video: https://youtu.be/ig8etBSnNhs
 
 ## Built during the submission period, and prior work
 Siaga is a new project started on 23 November 2026, inside the submission period. Everything in the repository was written for the contest. An earlier desktop project by the same author (Jarvis Disaster AI, Python, August 2026) supplied only the general idea and no source code. See [PRIOR_WORK.md](../PRIOR_WORK.md).
