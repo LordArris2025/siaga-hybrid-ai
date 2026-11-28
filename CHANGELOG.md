@@ -1,4 +1,7 @@
 # Changelog
+## v46 (2026-11-28)
+- `.firebase/` (Firebase CLI hosting cache) is now git-ignored. After applying, run `git rm -r --cached .firebase` once to untrack the copy committed in v45. Needs `npm run deploy` for the footer.
+
 ## v45 (2026-11-28)
 - Video, repository and live-app links now appear in README, llms.txt and about.html as well. Needs `npm run deploy`.
 

@@ -15,3 +15,6 @@ key.json
 *.key.json
 firebase-adminsdk*.json
 serviceAccount*.json
+
+# Firebase CLI hosting cache
+.firebase/
