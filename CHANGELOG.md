@@ -1,4 +1,7 @@
 # Changelog
+## v42 (2026-11-28)
+- Repository URL filled in (llms.txt, project-manifest.json, docs/SUBMISSION_TEXT.md). Needs `npm run deploy` because llms.txt is served by the live app. Video URL still pending.
+
 ## v41 (2026-11-28)
 - The version number is now shown in the app footer and on about.html, so the live version can be read without any tool. `prepublic-check.sh` checks that it matches VERSION. Needs `npm run deploy`.
 

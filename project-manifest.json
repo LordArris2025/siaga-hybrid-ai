@@ -12,7 +12,7 @@
     "liveApp": "https://siaga-hybrid-ai.web.app",
     "staticSummary": "https://siaga-hybrid-ai.web.app/about.html",
     "demoVideo": "PENDING",
-    "repository": "PENDING",
+    "repository": "https://github.com/LordArris2025/siaga-hybrid-ai",
     "license": "Apache-2.0"
   },
   "ai": {

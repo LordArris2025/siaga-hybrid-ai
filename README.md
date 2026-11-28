@@ -7,7 +7,7 @@
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v41 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v42 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
 **Live app:** https://siaga-hybrid-ai.web.app (desktop Chrome, no login) · **Judges:** [JUDGES.md](JUDGES.md) and [how to try it](docs/LIVE_APP_FOR_JUDGES.md) · **Demo video:** linked in [JUDGES.md](JUDGES.md) and on the Devpost page
 

@@ -9,18 +9,18 @@ The live app is a JavaScript single-page app. If you can only read static HTML, 
 ## Read first
 - [About Siaga, static text page](https://siaga-hybrid-ai.web.app/about.html): what it does, how to try it, claims and where to verify them
 - [Live app](https://siaga-hybrid-ai.web.app/): desktop Chrome; no login; Gemini Nano starts automatically if the model is already on the device
-- [JUDGES.md](https://github.com/REPO_URL/blob/main/JUDGES.md): rules, criteria, claims and evidence in one page
-- [project-manifest.json](https://github.com/REPO_URL/blob/main/project-manifest.json): machine-readable facts
+- [JUDGES.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/JUDGES.md): rules, criteria, claims and evidence in one page
+- [project-manifest.json](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/project-manifest.json): machine-readable facts
 
 ## Technical
-- [docs/ARCHITECTURE.md](https://github.com/REPO_URL/blob/main/docs/ARCHITECTURE.md): design, diagrams, failure modes, limits
-- [docs/TECH_SPEC.md](https://github.com/REPO_URL/blob/main/docs/TECH_SPEC.md): stack, versions, requirements, measured values
-- [docs/INTERFACES.md](https://github.com/REPO_URL/blob/main/docs/INTERFACES.md): schemas, prompts, wire payload, network calls
-- [docs/HOW_IT_WORKS.md](https://github.com/REPO_URL/blob/main/docs/HOW_IT_WORKS.md): a flood example step by step
-- [eval/RESULTS.md](https://github.com/REPO_URL/blob/main/eval/RESULTS.md): evaluation and observed Nano behaviour
+- [docs/ARCHITECTURE.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/docs/ARCHITECTURE.md): design, diagrams, failure modes, limits
+- [docs/TECH_SPEC.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/docs/TECH_SPEC.md): stack, versions, requirements, measured values
+- [docs/INTERFACES.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/docs/INTERFACES.md): schemas, prompts, wire payload, network calls
+- [docs/HOW_IT_WORKS.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/docs/HOW_IT_WORKS.md): a flood example step by step
+- [eval/RESULTS.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/eval/RESULTS.md): evaluation and observed Nano behaviour
 
 ## Compliance and disclosure
-- [COMPLIANCE.md](https://github.com/REPO_URL/blob/main/COMPLIANCE.md), [PRIOR_WORK.md](https://github.com/REPO_URL/blob/main/PRIOR_WORK.md), [THIRD_PARTY.md](https://github.com/REPO_URL/blob/main/THIRD_PARTY.md), [PRIVACY.md](https://github.com/REPO_URL/blob/main/PRIVACY.md), [SAFETY.md](https://github.com/REPO_URL/blob/main/SAFETY.md)
+- [COMPLIANCE.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/COMPLIANCE.md), [PRIOR_WORK.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/PRIOR_WORK.md), [THIRD_PARTY.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/THIRD_PARTY.md), [PRIVACY.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/PRIVACY.md), [SAFETY.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/SAFETY.md)
 
 ## Limits stated plainly
 - Gemini Nano runs only in desktop Chrome and needs about 22 GB free disk. Without it the app runs in a labelled rules-only mode and sends nothing to the cloud.

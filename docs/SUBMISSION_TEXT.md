@@ -64,7 +64,7 @@ TypeScript, Vite, Firebase AI Logic, Gemini Nano (Chrome Prompt API), Gemini 3.5
 
 ## Links
 - Try it: https://siaga-hybrid-ai.web.app (desktop Chrome, no login)
-- Code: REPOSITORY_URL (Apache-2.0)
+- Code: https://github.com/LordArris2025/siaga-hybrid-ai (Apache-2.0)
 - Video: VIDEO_URL
 
 ## Built during the submission period, and prior work
@@ -74,4 +74,4 @@ Siaga is a new project started on 23 November 2026, inside the submission period
 Gemini Nano runs only in desktop Chrome and needs about 22 GB free disk. Names without a title or patronymic can be missed if Nano misses them. Decision-support prototype, not an official system; synthetic data only. iOS and Android are not built.
 
 ## YouTube description (paste under the video)
-Siaga: offline-first disaster field-report triage. Gemini Nano on the device structures and ranks reports and replaces personal data with tokens; only approved, sanitised text goes to cloud Gemini through Firebase AI Logic. Try it: https://siaga-hybrid-ai.web.app (desktop Chrome). Code and documentation: REPOSITORY_URL
+Siaga: offline-first disaster field-report triage. Gemini Nano on the device structures and ranks reports and replaces personal data with tokens; only approved, sanitised text goes to cloud Gemini through Firebase AI Logic. Try it: https://siaga-hybrid-ai.web.app (desktop Chrome). Code and documentation: https://github.com/LordArris2025/siaga-hybrid-ai
