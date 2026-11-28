@@ -18,7 +18,7 @@ Start with [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): the whole pipeline expl
 Gemini Nano ran on desktop Chrome 158 (Apple Silicon) through Firebase AI Logic: all 6 sample flood reports were processed on-device, 7 to 24 s each. Details, including over-flagging we observed and how Siaga bounds it, are in [eval/RESULTS.md](eval/RESULTS.md).
 
 ## 2-minute way to try it
-1. Open the live link in **desktop Chrome**. Without Gemini Nano the app still works in a clearly labelled local-rules mode (rules only, nothing is sent to the cloud), and the demo video shows the full flow.
+1. Open the live link in **desktop Chrome**. Without Gemini Nano the app still works in a clearly labelled local-rules mode (rules only, nothing is sent to the cloud), and the demo video shows the main flow: triage, priority board, Wire view and situation report.
 2. **On-device AI** starts by itself if Chrome already has Gemini Nano; otherwise press the **Start on-device AI** button in the header (the first run downloads the model).
 3. **Reports → Load flood sample.** Each card shows urgency, needs and the route used ("on-device (Nano)" or "rules (limited mode)").
 4. **Status → Disconnect** (or DevTools Network → Offline). Add another report: it still works.
@@ -55,7 +55,7 @@ The full table with status is in [COMPLIANCE.md](COMPLIANCE.md).
 | What | Result |
 |---|---|
 | Gemini Nano on desktop Chrome 158 (Apple Silicon), 6 flood reports | 6 of 6 on-device, 6 to 24 s each (first report slowest) |
-| Cloud situation report (Firebase AI Logic, App Check) | about 4 s |
+| Cloud situation report (Firebase AI Logic, App Check) | 4 to 18 s (about 4 s in the first measurement; it varies with cloud load) |
 | Rule extractor on 20 labelled English reports | Hazard 100%, urgency within one level 100%, no report under-triaged by two levels or more |
 | Unit tests / offline end-to-end checks | 34 / 10 (0 outbound requests, 0 PII values in the Wire payload) |
 

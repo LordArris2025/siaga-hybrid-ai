@@ -5,9 +5,9 @@
 **Siaga** is Malay for *on alert, ready to act*. It also stands for the five steps of the app: **S**tructure, **I**dentify urgency, **A**nonymise, **G**enerate the situation report, **A**ct.
 
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
-Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
+Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Licence: Apache-2.0 ([LICENSE](LICENSE)). Not affiliated with any government agency.
 
-> Status: v46 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v47 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for the rule-by-rule status.
 
 **Live app:** https://siaga-hybrid-ai.web.app (desktop Chrome, no login) · **Judges:** [JUDGES.md](JUDGES.md) and [how to try it](docs/LIVE_APP_FOR_JUDGES.md) · **Demo video:** https://youtu.be/ig8etBSnNhs · **Source code:** https://github.com/LordArris2025/siaga-hybrid-ai (Apache-2.0)
 
@@ -25,9 +25,10 @@ Built for the **Firebase #BuildHybridAI Hackathon 2026** (Devpost). Platform: **
 | | |
 |---|---|
 | Live app (no login, desktop Chrome) | https://siaga-hybrid-ai.web.app · [QR code](docs/images/live-app-qr.png) |
-| Demo video (YouTube, under 3 minutes) | linked in [JUDGES.md](JUDGES.md) and on the Devpost page |
+| Demo video (YouTube, 2 min 18 s) | https://youtu.be/ig8etBSnNhs |
 | For judges: rules, criteria and where the evidence is | [JUDGES.md](JUDGES.md) |
-| Rule-by-rule compliance table (with items still pending) | [COMPLIANCE.md](COMPLIANCE.md) |
+| Rule-by-rule compliance table | [COMPLIANCE.md](COMPLIANCE.md) |
+| Licence | Apache-2.0, see [LICENSE](LICENSE) |
 | How to try the live app, with your own files | [docs/LIVE_APP_FOR_JUDGES.md](docs/LIVE_APP_FOR_JUDGES.md) |
 
 ## The problem

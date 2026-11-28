@@ -1,4 +1,7 @@
 # Changelog
+## v47 (2026-11-28)
+- docs/SUBMISSION_TEXT.md now holds the final Devpost project story. Cloud situation report time stated as 4 to 18 s. Demo video described as showing the main flow. COMPLIANCE: repository, licence and text-description rows closed. Needs `npm run deploy`. README Links table now carries the video URL and the licence (Apache-2.0) and no longer says "pending".
+
 ## v46 (2026-11-28)
 - `.firebase/` (Firebase CLI hosting cache) is now git-ignored. After applying, run `git rm -r --cached .firebase` once to untrack the copy committed in v45. Needs `npm run deploy` for the footer.
 
