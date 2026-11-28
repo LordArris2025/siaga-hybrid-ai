@@ -7,6 +7,8 @@ Name: "siaga" is Malay for "on alert, ready to act". S-I-A-G-A = Structure, Iden
 The live app is a JavaScript single-page app. If you can only read static HTML, use the pages below instead.
 
 ## Read first
+- [Demo video, 2 min 17 s](https://youtu.be/ig8etBSnNhs): the app running in desktop Chrome
+- [Source code](https://github.com/LordArris2025/siaga-hybrid-ai): public repository, Apache-2.0
 - [About Siaga, static text page](https://siaga-hybrid-ai.web.app/about.html): what it does, how to try it, claims and where to verify them
 - [Live app](https://siaga-hybrid-ai.web.app/): desktop Chrome; no login; Gemini Nano starts automatically if the model is already on the device
 - [JUDGES.md](https://github.com/LordArris2025/siaga-hybrid-ai/blob/main/JUDGES.md): rules, criteria, claims and evidence in one page

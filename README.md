@@ -7,9 +7,9 @@
 **An offline-first disaster co-pilot built on Firebase AI Logic hybrid inference.**
 Entry for the Firebase #BuildHybridAI Hackathon 2026 (platform: web, Chrome desktop). Not affiliated with any government agency.
 
-> Status: v44 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
+> Status: v45 working prototype core. See [COMPLIANCE.md](COMPLIANCE.md) for exactly what is done and what is still pending.
 
-**Live app:** https://siaga-hybrid-ai.web.app (desktop Chrome, no login) · **Judges:** [JUDGES.md](JUDGES.md) and [how to try it](docs/LIVE_APP_FOR_JUDGES.md) · **Demo video:** linked in [JUDGES.md](JUDGES.md) and on the Devpost page
+**Live app:** https://siaga-hybrid-ai.web.app (desktop Chrome, no login) · **Judges:** [JUDGES.md](JUDGES.md) and [how to try it](docs/LIVE_APP_FOR_JUDGES.md) · **Demo video:** https://youtu.be/ig8etBSnNhs · **Source code:** https://github.com/LordArris2025/siaga-hybrid-ai (Apache-2.0)
 
 ![Siaga priority board, filled by Gemini Nano on a real machine](docs/screenshots/05_priority_board.png)
 ![Wire view: exactly what would leave the device](docs/screenshots/02_wire_view.png)

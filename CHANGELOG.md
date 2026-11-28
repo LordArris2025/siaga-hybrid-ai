@@ -1,4 +1,7 @@
 # Changelog
+## v45 (2026-11-28)
+- Video, repository and live-app links now appear in README, llms.txt and about.html as well. Needs `npm run deploy`.
+
 ## v44 (2026-11-28)
 - Data statements made exact: invented names, IDs, phones and events; real or realistic place names are settings only; the four USGS photos are the only real photographs (samples/pack/README.md, README, JUDGES claims table). Story wording clarified ("in a real disaster"). Added a short problem statement to docs/SUBMISSION_TEXT.md. Needs `npm run deploy` for the footer.
 
