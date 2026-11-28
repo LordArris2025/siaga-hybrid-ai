@@ -12,4 +12,5 @@ grep -qE "REPOSITORY_URL|VIDEO_URL" docs/SUBMISSION_TEXT.md; [ $? -ne 0 ]; chk "
 grep -q "REPO_URL" public/llms.txt; [ $? -ne 0 ]; chk "public/llms.txt has no REPO_URL placeholder (use the real repository URL)" $?
 grep -q "PENDING" project-manifest.json; [ $? -ne 0 ]; chk "project-manifest.json has no PENDING (video and repository filled in)" $?
 grep -qE "\*\*Pending\*\*|^\| .* \| Pending" COMPLIANCE.md; [ $? -ne 0 ]; chk "COMPLIANCE.md has no Pending rows" $?
+V=$(tr -d "[:space:]" < VERSION); grep -q "· v$V</footer>" index.html && grep -q ">v$V</small>" public/about.html; chk "version v$V shown in index.html footer and about.html (matches VERSION)" $?
 exit $fail

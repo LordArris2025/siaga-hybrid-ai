@@ -1,4 +1,7 @@
 # Changelog
+## v41 (2026-11-28)
+- The version number is now shown in the app footer and on about.html, so the live version can be read without any tool. `prepublic-check.sh` checks that it matches VERSION. Needs `npm run deploy`.
+
 ## v40 (2026-11-28)
 - docs/SUBMISSION_TEXT.md now holds the Devpost platform, technology-requirement and testing-instruction fields, worded to match JUDGES (sample buttons, Sitrep & Wire tab). JUDGES notes that the demo video shows the full flow. No application code changed.
 ## v38 (2026-11-26)
